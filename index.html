@@ -4,206 +4,558 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0a08">
-<title>Saitenheld · Gerätetest</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Saitenheld</title>
+<meta name="description" content="Gitarre üben mit Carlos Lehrer-Songs: Akkorde, Wechselbass und Zupfmuster mit Tonerkennung, im Übungsmodus oder zur Original-Aufnahme auf Spotify.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23f2a33a%22/%3E%3Cg stroke=%22%230d0a08%22 stroke-width=%222%22%3E%3Cpath d=%22M5 9h22M5 13h22M5 17h22M5 21h22%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600;700&display=swap">
 <style>
-:root{--bg:#0d0a08;--card:#1a1410;--line:#3b2e22;--ink:#f6efe6;--mute:#b3a291;--amber:#f2a33a;--teal:#35d0ba;--ok:#5be38a;--bad:#ff5a5a;color-scheme:dark}
+:root{--bg:#0d0a08;--card:#1a1410;--card2:#221a14;--line:#3b2e22;--ink:#f6efe6;--mute:#b3a291;--amber:#f2a33a;--teal:#35d0ba;--rose:#ff6f91;--sky:#5aa9ff;--ok:#5be38a;--bad:#ff5a5a;--gold:#ffd35c;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
 body{background:radial-gradient(900px 420px at 10% -10%,#4a2a10 0,transparent 60%),radial-gradient(800px 420px at 100% 0,#0e3b36 0,transparent 55%),var(--bg);min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
-h1,h2{font-family:'Barlow Condensed',sans-serif;line-height:1.05;margin:0}
-h1{font-size:40px;font-weight:800;letter-spacing:.01em}h1 span{color:var(--amber)}
-h2{font-size:24px;font-weight:800;margin-bottom:6px}
-p{margin:6px 0}.mute{color:var(--mute)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
-button{font:700 17px 'Barlow Condensed',sans-serif;color:var(--ink);background:#2a2018;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer}
+main{max-width:1000px;margin:0 auto;padding:14px 16px 60px}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;line-height:1.05;margin:0;font-weight:800}
+h1{font-size:40px}h1 span{color:var(--amber)}h2{font-size:28px}h3{font-size:21px}
+p{margin:6px 0}.mute{color:var(--mute)}.small{font-size:14px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:#140f0b}
+.chip.ok{color:var(--ok);border-color:#2f6b45}.chip.bad{color:var(--bad);border-color:#6b2f2f}.chip.hot{color:var(--amber);border-color:#6b4a1f}
+button{font:700 17px 'Barlow Condensed',sans-serif;letter-spacing:.02em;color:var(--ink);background:#2a2018;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer}
 button.hot{background:linear-gradient(180deg,#ffbd5c,#e98a1c);border-color:#ffd08a;color:#1c0f00}
 button.cool{background:linear-gradient(180deg,#54e3cf,#1fa995);border-color:#9af0e3;color:#00201b}
-button:disabled{opacity:.4}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-input,select{font:16px Barlow,sans-serif;color:var(--ink);background:#120d09;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 10px}
-input{flex:1 1 260px}
-code{font-size:14px;background:#120d09;border:1px solid var(--line);border-radius:6px;padding:2px 6px;word-break:break-all}
-.chip{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
-.chip.ok{color:var(--ok);border-color:#2f6b45}.chip.bad{color:var(--bad);border-color:#6b2f2f}
-.tuner{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}
-.str{text-align:center;border:1px solid var(--line);border-radius:10px;padding:6px 0;font:800 20px 'Barlow Condensed',sans-serif;color:var(--mute)}
-.str.on{color:#1c0f00;background:var(--amber);border-color:var(--amber)}
-.big{font:800 64px/1 'Barlow Condensed',sans-serif;text-align:center;margin-top:12px}
+button.ghost{background:transparent}
+button.sel{outline:2px solid var(--amber);background:#3a2a18}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.song:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+input,select,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:#120d09;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 10px}
+input[type=checkbox]{min-height:0;width:22px;height:22px;margin:0;accent-color:var(--amber)}
+label{display:inline-flex;align-items:center;gap:8px}
+input[type=range]{accent-color:var(--amber);padding:0}
+textarea{width:100%;min-height:80px;padding:10px;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:10px}
+.song{all:unset;box-sizing:border-box;display:block;cursor:pointer;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:92px}
+.song.lock{cursor:default;opacity:.55}
+.song b{display:block;font:800 21px/1.1 'Barlow Condensed',sans-serif}
+.song .meta{font-size:14px;color:var(--mute)}
+.stars{color:var(--gold);letter-spacing:2px;font-size:18px}.stars i{color:#4a3a2a;font-style:normal}
+.stage{display:flex;align-items:baseline;gap:10px;margin-top:18px}
+.badge{font:700 12px Barlow,sans-serif;text-transform:none;padding:2px 8px;border-radius:999px;background:#2a2018;color:var(--mute);border:1px solid var(--line)}
+.streak{font:800 30px 'Barlow Condensed',sans-serif;color:var(--amber)}
+.diagrams{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.diagrams figure{margin:0;text-align:center}.diagrams figcaption{font:800 20px 'Barlow Condensed',sans-serif}
+.pat{font:800 30px 'Barlow Condensed',sans-serif;letter-spacing:6px;color:var(--teal)}
+.pat .g{opacity:.35}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+#view-play{position:relative}
+.hud{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.now{font:800 54px/1 'Barlow Condensed',sans-serif;color:var(--amber);min-width:90px}
+.next{font:700 18px 'Barlow Condensed',sans-serif;color:var(--mute)}
+.score{font:800 34px/1 'Barlow Condensed',sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+canvas#hw{width:100%;height:min(46vh,340px);display:block;border-radius:14px;background:#120d09;border:1px solid var(--line);margin-top:10px;touch-action:none}
+.hear{font-size:15px;color:var(--mute)}
+.beat{display:inline-flex;gap:6px}.beat span{width:14px;height:14px;border-radius:50%;background:#2a2018;border:1px solid var(--line)}.beat span.on{background:var(--amber)}.beat span.one.on{background:var(--rose)}
+.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal .card{max-width:520px;width:100%}
+.big{font:800 64px/1 'Barlow Condensed',sans-serif;text-align:center;margin-top:10px}
 .meter{position:relative;height:34px;margin-top:8px;border-radius:10px;background:linear-gradient(90deg,#3a1d1d,#2a2018 35%,#1d3a2b 50%,#2a2018 65%,#3a1d1d)}
 .meter i{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--mute)}
 .meter b{position:absolute;top:3px;bottom:3px;width:8px;margin-left:-4px;border-radius:4px;background:var(--amber);left:50%;transition:left .08s}
 .meter b.in{background:var(--ok)}
+.tuner{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}
+.str{text-align:center;border:1px solid var(--line);border-radius:10px;padding:6px 0;font:800 20px 'Barlow Condensed',sans-serif;color:var(--mute)}
+.str.on{color:#1c0f00;background:var(--amber);border-color:var(--amber)}
 .hz{text-align:center;color:var(--mute);font-variant-numeric:tabular-nums}
-.chord{font:800 56px/1 'Barlow Condensed',sans-serif;text-align:center;margin-top:12px;color:var(--teal)}
-.bar{height:8px;border-radius:4px;background:#2a2018;overflow:hidden;margin-top:6px}.bar>div{height:100%;width:0;background:var(--teal)}
-.pos{font:800 34px 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums}
-ul.res{list-style:none;padding:0;margin:8px 0 0}ul.res li{padding:6px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
-ul.res li span:last-child{font-weight:700;text-align:right}
-.y{color:var(--ok)}.n{color:var(--bad)}.q{color:var(--mute)}
-ol{padding-left:20px;margin:6px 0}
+.tap{width:100%;min-height:140px;font-size:40px;margin-top:12px}
+.resstars{font-size:56px;text-align:center;color:var(--gold);letter-spacing:8px}.resstars i{color:#4a3a2a;font-style:normal}
+.hidden{display:none!important}
+.warn{color:var(--amber)}
+@media (max-width:560px){.now{font-size:42px}h1{font-size:34px}}
 @media (prefers-reduced-motion:reduce){.meter b{transition:none}}
 </style>
 </head>
 <body>
 <main>
-<h1>Saiten<span>held</span> · Gerätetest</h1>
-<p class="mute">Prüft auf diesem Gerät, ob Mikrofon, Stimmgerät, Akkorderkennung und Spotify funktionieren. Am Ende das Ergebnis kopieren und an Claude schicken.</p>
 
-<section class="card" aria-labelledby="h1t">
-<h2 id="h1t">1 · Mikrofon &amp; Stimmgerät</h2>
-<p class="mute">Ohne Kopfhörermusik testen. Einzelne leere Saite anschlagen.</p>
-<div class="row"><button class="hot" id="micBtn">Mikro starten</button><span class="chip" id="micChip">Mikro aus</span></div>
-<div class="tuner" id="strings"></div>
-<div class="big" id="note">–</div>
-<div class="meter" aria-hidden="true"><i></i><b id="needle"></b></div>
-<p class="hz" id="hz">&nbsp;</p>
+<!-- ============ START ============ -->
+<section id="view-home">
+ <header class="top">
+  <h1>Saiten<span>held</span></h1>
+  <div class="chips"><span class="chip" id="spotChip">Spotify: nicht verbunden</span><button class="ghost" id="spotBtn">Spotify verbinden</button></div>
+ </header>
+ <div class="card">
+  <div class="row" style="margin-top:0;justify-content:space-between">
+   <div><span class="streak" id="streakN">0</span> <span class="mute">Tage in Folge geübt</span></div>
+   <div class="row" style="margin-top:0"><button id="tunerBtn">Stimmgerät</button><button id="progBtn" class="ghost">Fortschritt übertragen</button></div>
+  </div>
+ </div>
+ <div id="stages"></div>
+ <p class="mute small" style="margin-top:22px">Die nächste Stufe öffnet sich, sobald 3 Songs der aktuellen Stufe mindestens 2 Sterne haben. Songs mit „in Arbeit“ kommen nach und nach dazu.</p>
 </section>
 
-<section class="card" aria-labelledby="h2t">
-<h2 id="h2t">2 · Akkord &amp; Kapo-Check</h2>
-<p class="mute">Kapo einstellen, dann einen <b>G-Griff</b> kräftig anschlagen und klingen lassen.</p>
-<div class="row"><label for="capo">Kapo</label><select id="capo"></select><button class="cool" id="capoBtn" disabled>Kapo-Check starten</button></div>
-<div class="chord" id="chord">–</div>
-<p class="hz" id="chordInfo">&nbsp;</p>
-<div class="bar"><div id="conf"></div></div>
-<p id="capoMsg" class="mute" style="text-align:center"></p>
+<!-- ============ SONG ============ -->
+<section id="view-song" class="hidden">
+ <div class="row" style="margin-top:0"><button class="ghost" data-go="home">← Alle Songs</button></div>
+ <h2 id="sTitle"></h2>
+ <p class="mute" id="sMeta"></p>
+ <div class="card">
+  <h3>Griffe</h3>
+  <div class="diagrams" id="sDiag"></div>
+  <h3 style="margin-top:14px">Schlagmuster</h3>
+  <div class="pat" id="sPat"></div>
+  <p class="mute small" id="sPatTxt"></p>
+ </div>
+ <div class="card">
+  <h3>Was willst du spielen?</h3>
+  <div class="seg row" id="partSeg"></div>
+  <h3 style="margin-top:16px">Wie?</h3>
+  <div class="seg row" id="modeSeg"></div>
+  <div id="optPractice" class="row">
+   <label for="bpm">Tempo</label><input type="range" id="bpm" min="50" max="110" step="1" style="flex:1 1 160px"><b id="bpmV"></b>
+  </div>
+  <div id="optPractice2" class="row">
+   <label><input type="checkbox" id="optClick"> Klick hörbar</label>
+   <label><input type="checkbox" id="optBack"> Begleitung hörbar</label>
+   <label id="waitLbl"><input type="checkbox" id="optWait"> Warten, bis der Ton stimmt</label>
+   <label for="optLen">Länge</label><select id="optLen"><option value="1">1 Durchlauf</option><option value="2">2 Durchläufe</option><option value="4">4 Durchläufe</option></select>
+  </div>
+  <p class="mute small" id="modeHint"></p>
+  <div class="row"><button class="hot" id="startBtn">Los geht's</button><span class="mute small" id="bestTxt"></span></div>
+ </div>
+ <div class="card">
+  <h3>Papa-Bereich: Timing zu Spotify</h3>
+  <p class="mute small" id="timingTxt"></p>
+  <div class="row"><button id="tapBtn">Mitklopfen</button></div>
+ </div>
 </section>
 
-<section class="card" aria-labelledby="h3t">
-<h2 id="h3t">3 · Spotify</h2>
-<p class="mute">Nur mit Spotify Premium. Einmalig vorher eine Entwickler-App anlegen (Anleitung von Claude). Als Redirect-URI dort genau diese Adresse eintragen:</p>
-<p><code id="redir"></code></p>
-<div class="row"><input id="cid" placeholder="Client ID der Spotify-App" autocomplete="off" spellcheck="false" aria-label="Client ID"><button class="hot" id="loginBtn">Mit Spotify anmelden</button></div>
-<div class="row"><span class="chip" id="drmChip">DRM wird geprüft …</span><span class="chip" id="spChip">nicht angemeldet</span></div>
-<div class="row"><button class="cool" id="playBtn" disabled>Testsong abspielen</button><button id="pauseBtn" disabled>Pause</button><label for="vol">Lautstärke</label><input type="range" id="vol" min="0" max="100" value="60" style="flex:0 1 140px"></div>
-<p class="pos" id="pos">0:00.0</p>
-<p class="mute" id="track">&nbsp;</p>
-<p class="mute" id="spMsg"></p>
+<!-- ============ PLAY ============ -->
+<section id="view-play" class="hidden">
+ <div class="hud">
+  <div><div class="now" id="hNow">–</div><div class="next" id="hNext"></div></div>
+  <div style="text-align:center"><div class="beat" id="hBeat"><span class="one"></span><span></span><span></span><span></span></div><div class="hear" id="hHear">&nbsp;</div><div class="mute small" id="hBar"></div></div>
+  <div class="score" id="hScore">0 %</div>
+ </div>
+ <canvas id="hw" aria-label="Notenbahn"></canvas>
+ <div class="row"><button id="stopBtn">Abbrechen</button><span class="mute small" id="hHint"></span></div>
 </section>
 
-<section class="card" aria-labelledby="h4t">
-<h2 id="h4t">4 · Ergebnis</h2>
-<ul class="res" id="res"></ul>
-<div class="row"><button class="hot" id="copyBtn">Ergebnis kopieren</button><span class="mute" id="copyMsg"></span></div>
+<!-- ============ RESULT ============ -->
+<section id="view-result" class="hidden">
+ <div class="card" style="text-align:center">
+  <h2 id="rTitle"></h2>
+  <div class="resstars" id="rStars"></div>
+  <div class="big" id="rPct"></div>
+  <p class="mute" id="rTxt"></p>
+  <div class="row" style="justify-content:center"><button class="hot" id="againBtn">Nochmal</button><button data-go="song">Zum Song</button><button class="ghost" data-go="home">Alle Songs</button></div>
+ </div>
 </section>
+
+<!-- ============ TUNER ============ -->
+<section id="view-tuner" class="hidden">
+ <div class="row" style="margin-top:0"><button class="ghost" data-go="home">← Zurück</button></div>
+ <div class="card">
+  <h2>Stimmgerät</h2>
+  <p class="mute">Ohne Kapo, jede leere Saite einzeln anschlagen. Grün = gestimmt.</p>
+  <div class="tuner" id="strings"></div>
+  <div class="big" id="tNote">–</div>
+  <div class="meter" aria-hidden="true"><i></i><b id="tNeedle"></b></div>
+  <p class="hz" id="tHz">&nbsp;</p>
+ </div>
+</section>
+
+<!-- ============ TAP (Mitklopfen) ============ -->
+<section id="view-tap" class="hidden">
+ <div class="row" style="margin-top:0"><button class="ghost" id="tapBack">← Zum Song</button></div>
+ <div class="card">
+  <h2>Mitklopfen</h2>
+  <p class="mute" id="tapIntro"></p>
+  <div class="row"><button class="cool" id="tapPlay">Song starten</button><button id="tapStop">Stopp</button><span class="mute" id="tapPos">0:00</span></div>
+  <button class="hot tap" id="tapHit" disabled>Tippen auf die „1“</button>
+  <p class="mute" id="tapInfo">&nbsp;</p>
+  <div class="row"><button class="hot" id="tapSave" disabled>Übernehmen</button><button id="tapReset">Neu anfangen</button></div>
+  <h3 style="margin-top:16px">Feinjustierung</h3>
+  <p class="mute small">Wenn die Akkorde im Konzertmodus zu früh oder zu spät kommen: hier verschieben (gilt für dieses Gerät).</p>
+  <div class="row"><button id="latM">− 0,05 s</button><b id="latV">0,00 s</b><button id="latP">+ 0,05 s</button></div>
+ </div>
+</section>
+
 </main>
 
+<!-- Kapo-Check -->
+<div class="modal hidden" id="capoModal" role="dialog" aria-modal="true" aria-labelledby="capoH">
+ <div class="card">
+  <h2 id="capoH">Kapo-Check</h2>
+  <p id="capoTxt"></p>
+  <div class="big" id="capoChord">–</div>
+  <p class="hz" id="capoMsg">&nbsp;</p>
+  <div class="row" style="justify-content:flex-end"><button class="ghost" id="capoSkip">Überspringen</button></div>
+ </div>
+</div>
+
+<!-- Fortschritt -->
+<div class="modal hidden" id="progModal" role="dialog" aria-modal="true" aria-labelledby="progH">
+ <div class="card">
+  <h2 id="progH">Fortschritt übertragen</h2>
+  <p class="mute">Vom Laptop zum Tablet und zurück: Code kopieren, auf dem anderen Gerät einfügen. Das Beste bleibt erhalten.</p>
+  <div class="row"><button class="cool" id="cpy">Code kopieren</button></div>
+  <textarea id="code" placeholder="Code hier einfügen" aria-label="Übertragungs-Code"></textarea>
+  <div class="row"><button class="hot" id="imp">Code übernehmen</button><span id="impMsg" class="mute"></span><button class="ghost" id="progClose" style="margin-left:auto">Schließen</button></div>
+ </div>
+</div>
+
 <script>
-const $=s=>document.querySelector(s);
-const NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','H'];
-const STR=[{n:'E',m:40},{n:'A',m:45},{n:'D',m:50},{n:'G',m:55},{n:'H',m:59},{n:'e',m:64}];
-const R={browser:navigator.userAgent,mic:null,tuner:null,chord:null,capo:null,drm:null,spLogin:null,spReady:null,spPlay:null,spSync:null};
-function render(){const L=[['Browser',R.browser.replace(/\s*\(.*?\)/g,' ').slice(0,60)],['Mikrofon',R.mic],['Stimmgerät (Ton erkannt)',R.tuner],['Akkord erkannt',R.chord],['Kapo-Check',R.capo],['DRM (Widevine)',R.drm],['Spotify-Anmeldung',R.spLogin],['Spotify-Player bereit',R.spReady],['Wiedergabe gestartet',R.spPlay],['Songposition läuft mit',R.spSync]];
- $('#res').innerHTML=L.map(([k,v])=>{const c=v===true?'y':v===false?'n':'q';const t=v===true?'ja':v===false?'nein':v==null?'nicht getestet':v;return `<li><span>${k}</span><span class="${c}">${t}</span></li>`}).join('')}
-render();
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','B','H'];
+const OPEN=[40,45,50,55,59,64]; // E A D G H e
+const SCOL=['#ff6f91','#ffb35c','#ffd35c','#5be38a','#35d0ba','#5aa9ff']; // E..e
 
-/* ---------- Audio ---------- */
-let ac,analyser,tbuf,fbuf,micOn=false;
-const FFT=8192;
-async function startMic(){
- if(micOn)return true;
- try{const C=window.AudioContext||window.webkitAudioContext;ac=ac||new C();if(ac.state==='suspended')await ac.resume();
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('kein getUserMedia (nur über https möglich)');
+/* ---------- Griffe: Bünde E A D G H e (-1 = nicht anschlagen), Grundton-Saite ---------- */
+const SHAPES={
+ C:{f:[-1,3,2,0,1,0],r:1,fifth:[0,3]},
+ Am:{f:[-1,0,2,2,1,0],r:1,fifth:[0,0]},
+ Dm:{f:[-1,-1,0,2,3,1],r:2,fifth:[1,0]},
+ G:{f:[3,2,0,0,0,3],r:0,fifth:[2,0]},
+};
+const qual=n=>/m$/.test(n)?'m':/7$/.test(n)?'7':'';
+
+/* ---------- Songs (aus Carlos Lehrerblättern) ---------- */
+const SONGS=[
+ {id:'last-christmas',stage:1,title:'Last Christmas',artist:'Glee Cast',capo:5,ready:true,bpm:106.89,q:'Last Christmas Glee Cast',
+  prog:[['C',2],['Am',2],['Dm',2],['G',2]],
+  strum:[{b:0,d:'D'},{b:1,d:'D'},{b:1.5,d:'U'},{b:2,d:'D',ghost:1},{b:2.5,d:'U'},{b:3,d:'D'},{b:3.5,d:'U'}],
+  patTxt:'Ab · Ab-Auf · (Ab)-Auf · Ab-Auf – der Abschlag in Klammern wird ausgelassen, die Hand schwingt trotzdem mit.'},
+ {id:'grossstadt',stage:1,title:'Großstadt',artist:'Oimara & M. Giesinger',capo:5,chords:'C D G Em'},
+ {id:'things-you-do',stage:1,title:'Things You Do',artist:'Justin Bieber (Live Coachella)',capo:0,chords:'C D G Em'},
+ {id:'beauty-and-a-beat',stage:1,title:'Beauty and a Beat',artist:'Justin Bieber',capo:5,chords:'C Am Em D · C D Em G'},
+ {id:'let-it-snow',stage:2,title:'Let It Snow',artist:'Carly Rae Jepsen',capo:5,chords:'G D Am · D Asus4 Em A7 D7'},
+ {id:'tage-wie-diese',stage:2,title:'Tage wie diese',artist:'Die Toten Hosen',capo:0,chords:'D G Bm A C Em'},
+ {id:'auf-uns',stage:2,title:'Auf uns',artist:'Andreas Bourani',capo:0,chords:'D Bm A G D/F#'},
+ {id:'cool',stage:2,title:'Cool',artist:'Mark Forster',capo:4,chords:'Em D C G Bm Am'},
+ {id:'rude',stage:3,title:'Rude',artist:'Magic!',capo:1,chords:'F G C Am'},
+ {id:'zorn-und-liebe',stage:3,title:'Zorn & Liebe',artist:'Provinz feat. Nina Chuba',capo:2,chords:'Am C F'},
+ {id:'river',stage:3,title:'River',artist:'Eminem feat. Ed Sheeran',capo:4,chords:'Em C D'},
+ {id:'cut-the-bridge',stage:3,title:'Cut the Bridge',artist:'Linkin Park',capo:3,chords:'Em G D B7 C'},
+ {id:'man-in-the-mirror',stage:3,title:'Man in the Mirror',artist:'Michael Jackson',capo:0,chords:'G D/F# Em C Am7 G/H'},
+ {id:'they-call-me-steve',stage:3,title:'They Call Me Steve',artist:'Teenage Bottlerocket',capo:0,chords:'D Dsus2 A Hm G'},
+];
+const STAGES={1:'Stufe 1 · Einstieg',2:'Stufe 2 · Mehr Teile',3:'Stufe 3 · Profi-Griffe & Spezial-Rhythmen'};
+const PARTS={chords:{n:'Akkorde',d:'Begleitung mit dem Schlagmuster vom Lehrerblatt'},bass:{n:'Wechselbass',d:'Einzeltöne: Grundton auf 1, Quinte auf 3'},arp:{n:'Zupfmuster',d:'Einzeltöne: Akkord Saite für Saite in Achteln'}};
+const MODES={practice:{n:'Üben',d:'Eigenes Tempo, mit Klick und Synth-Begleitung'},concert:{n:'Konzert',d:'Zur Original-Aufnahme auf Spotify, mit Kopfhörern'}};
+
+/* ---------- Zustand ---------- */
+const KEY='saitenheld.v1';
+let S={best:{},days:{},streak:{n:0,last:''},timing:{},lat:0,set:{bpm:{},click:true,back:false,wait:true,len:2,part:'chords',mode:'practice'}};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)S={...S,...v,set:{...S.set,...(v.set||{})}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function streakNow(){const t=today(),y=new Date(Date.now()-864e5);const ys=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');return (S.streak.last===t||S.streak.last===ys)?S.streak.n:0}
+function markPracticed(){const t=today();if(S.streak.last===t)return;S.streak.n=streakNow()+1;S.streak.last=t;S.days[t]=1;save()}
+const starsOf=p=>p>=88?3:p>=70?2:p>=50?1:0;
+const songStars=id=>Math.max(0,...Object.entries(S.best).filter(([k])=>k.startsWith(id+':')).map(([,v])=>starsOf(v)));
+const starHtml=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
+function stageOpen(st){if(st===1)return true;const prev=SONGS.filter(s=>s.stage===st-1);return stageOpen(st-1)&&prev.filter(s=>songStars(s.id)>=2).length>=3}
+
+/* ---------- Navigation ---------- */
+let view='home',song=SONGS[0];
+function go(v){if(view==='tuner'||view==='tap'){tunerOn=false}if(view==='tap')tapStopPlay();view=v;$$('main>section').forEach(s=>s.classList.toggle('hidden',s.id!=='view-'+v));
+ if(v==='home')renderHome();if(v==='song')renderSong();if(v==='tuner')startTuner();if(v==='tap')renderTap();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+
+function renderHome(){
+ $('#streakN').textContent=streakNow();
+ let h='';for(const st of [1,2,3]){const open=stageOpen(st);
+  h+=`<div class="stage"><h2>${STAGES[st]}</h2>${open?'':'<span class="badge">🔒 gesperrt</span>'}</div><div class="grid">`;
+  for(const s of SONGS.filter(x=>x.stage===st)){const ok=open&&s.ready;
+   h+=`<button class="song${ok?'':' lock'}" ${ok?`data-song="${s.id}"`:'aria-disabled="true"'}><b>${s.title}</b><span class="meta">${s.artist}${s.capo?' · Kapo '+s.capo:''}</span><br>`+
+     (s.ready?`<span class="stars" aria-label="${songStars(s.id)} von 3 Sternen">${starHtml(songStars(s.id))}</span>`:`<span class="badge">in Arbeit</span> <span class="meta">${s.chords}</span>`)+`</button>`}
+  h+='</div>'}
+ $('#stages').innerHTML=h;
+ $$('[data-song]').forEach(b=>b.onclick=()=>{song=SONGS.find(s=>s.id===b.dataset.song);go('song')});
+ spotChipUpdate()}
+
+/* ---------- Griffbild (SVG) ---------- */
+function diagram(name){const sh=SHAPES[name];if(!sh)return '';const w=92,h=112,x0=14,dx=13,y0=22,dy=20;let s=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-label="Griff ${name}">`;
+ s+=`<rect x="${x0}" y="${y0-3}" width="${dx*5}" height="3" fill="#f6efe6"/>`;
+ for(let i=0;i<6;i++)s+=`<line x1="${x0+i*dx}" y1="${y0}" x2="${x0+i*dx}" y2="${y0+dy*4}" stroke="#b3a291" stroke-width="1"/>`;
+ for(let j=1;j<=4;j++)s+=`<line x1="${x0}" y1="${y0+j*dy}" x2="${x0+dx*5}" y2="${y0+j*dy}" stroke="#5a4a3a" stroke-width="1"/>`;
+ sh.f.forEach((f,i)=>{const x=x0+i*dx;if(f<0)s+=`<text x="${x}" y="${y0-8}" text-anchor="middle" font-size="11" fill="#ff5a5a">×</text>`;else if(f===0)s+=`<circle cx="${x}" cy="${y0-10}" r="4" fill="none" stroke="#f6efe6"/>`;else s+=`<circle cx="${x}" cy="${y0+(f-.5)*dy}" r="5.5" fill="${i===sh.r?'#f2a33a':'#f6efe6'}"/>`});
+ return s+'</svg>'}
+
+/* ---------- Songseite ---------- */
+function renderSong(){const s=song;$('#sTitle').textContent=s.title;$('#sMeta').textContent=s.artist+(s.capo?' · Kapo im '+s.capo+'. Bund':' · ohne Kapo')+' · Akkorde: '+[...new Set(s.prog.map(p=>p[0]))].join(' – ');
+ $('#sDiag').innerHTML=[...new Set(s.prog.map(p=>p[0]))].map(n=>`<figure>${diagram(n)}<figcaption>${n}</figcaption></figure>`).join('');
+ $('#sPat').innerHTML=s.strum.map(x=>`<span class="${x.ghost?'g':''}">${x.ghost?'(':''}${x.d==='D'?'↓':'↑'}${x.ghost?')':''}</span>`).join(' ');$('#sPatTxt').textContent=s.patTxt;
+ $('#partSeg').innerHTML=Object.entries(PARTS).map(([k,v])=>`<button data-part="${k}" class="${S.set.part===k?'sel':''}" aria-pressed="${S.set.part===k}">${v.n}</button>`).join('');
+ $('#modeSeg').innerHTML=Object.entries(MODES).map(([k,v])=>`<button data-mode="${k}" class="${S.set.mode===k?'sel':''}" aria-pressed="${S.set.mode===k}">${v.n}</button>`).join('');
+ $$('[data-part]').forEach(b=>b.onclick=()=>{S.set.part=b.dataset.part;save();renderSong()});
+ $$('[data-mode]').forEach(b=>b.onclick=()=>{S.set.mode=b.dataset.mode;save();renderSong()});
+ const pr=S.set.mode==='practice';$('#optPractice').classList.toggle('hidden',!pr);$('#optPractice2').classList.toggle('hidden',!pr);
+ $('#waitLbl').classList.toggle('hidden',S.set.part==='chords');
+ const bpm=S.set.bpm[s.id]||Math.round(s.bpm*.65);$('#bpm').value=bpm;$('#bpmV').textContent=bpm+' BPM';
+ $('#optClick').checked=S.set.click;$('#optBack').checked=S.set.back;$('#optWait').checked=S.set.wait;$('#optLen').value=String(S.set.len);
+ const tm=S.timing[s.id];
+ $('#modeHint').innerHTML=PARTS[S.set.part].d+'. '+MODES[S.set.mode].d+'.'+(pr?' Mit Kopfhörern hört das Mikro nur deine Gitarre.':(!spot.ready?' <span class="warn">Erst oben auf der Startseite Spotify verbinden.</span>':'')+(tm?'':' <span class="warn">Timing ist nur geschätzt – Papa kann es unten einmal einklopfen.</span>'));
+ const k=s.id+':'+S.set.part+':'+S.set.mode;$('#bestTxt').innerHTML=S.best[k]!=null?`Bestwert: ${S.best[k]} % <span class="stars">${starHtml(starsOf(S.best[k]))}</span>`:'';
+ $('#timingTxt').textContent=tm?`Eingeklopft: Start bei ${tm.t0.toFixed(2)} s, ${(240/tm.bar).toFixed(1)} BPM (${tm.n} Taps).`:`Noch nicht eingeklopft. Geschätzt: ${s.bpm} BPM, Start bei 0 s. Einmal mitklopfen macht den Konzertmodus genau.`}
+$('#bpm').oninput=e=>{S.set.bpm[song.id]=+e.target.value;$('#bpmV').textContent=e.target.value+' BPM';save()};
+$('#optClick').onchange=e=>{S.set.click=e.target.checked;save()};$('#optBack').onchange=e=>{S.set.back=e.target.checked;save()};
+$('#optWait').onchange=e=>{S.set.wait=e.target.checked;save()};$('#optLen').onchange=e=>{S.set.len=+e.target.value;save()};
+
+/* =================== AUDIO =================== */
+let ac,master,anT,anF,anO,tbuf,fbuf,obuf,micOn=false;
+function actx(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;ac=new C();master=ac.createGain();master.gain.value=.7;master.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac}
+async function startMic(){actx();if(micOn)return true;
+ try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('Mikro nur über die https-Adresse möglich');
   const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-  const src=ac.createMediaStreamSource(st);analyser=ac.createAnalyser();analyser.fftSize=FFT;analyser.smoothingTimeConstant=0;src.connect(analyser);
-  tbuf=new Float32Array(FFT);fbuf=new Float32Array(FFT/2);micOn=true;R.mic=true;
-  $('#micChip').textContent='Mikro an';$('#micChip').className='chip ok';$('#micBtn').disabled=true;$('#capoBtn').disabled=false;render();loop();return true}
- catch(e){R.mic=false;$('#micChip').textContent='Fehler: '+(e.message||e.name);$('#micChip').className='chip bad';render();return false}}
-$('#micBtn').onclick=startMic;
+  const src=ac.createMediaStreamSource(st);
+  anT=ac.createAnalyser();anT.fftSize=4096;anF=ac.createAnalyser();anF.fftSize=8192;anF.smoothingTimeConstant=0;anO=ac.createAnalyser();anO.fftSize=512;
+  src.connect(anT);src.connect(anF);src.connect(anO);tbuf=new Float32Array(4096);fbuf=new Float32Array(4096);obuf=new Float32Array(512);micOn=true;return true}
+ catch(e){alert('Mikrofon geht nicht: '+(e.message||e.name));return false}}
 
-/* YIN, Gitarrenbereich ~70–1400 Hz */
+/* YIN */
 const YW=2048;let yd=new Float32Array(800);
-function yin(x,sr){const minT=Math.floor(sr/1400),maxT=Math.min(Math.floor(sr/70),x.length-YW-1);if(yd.length<maxT+2)yd=new Float32Array(maxT+2);const d=yd;d[0]=1;let sum=0;
+function yin(x,sr,maxHz=1400,minHz=70){const minT=Math.floor(sr/maxHz),maxT=Math.min(Math.floor(sr/minHz),x.length-YW-1);if(yd.length<maxT+2)yd=new Float32Array(maxT+2);const d=yd;d[0]=1;let sum=0;
  for(let t=1;t<=maxT;t++){let s=0;for(let i=0;i<YW;i++){const v=x[i]-x[i+t];s+=v*v}sum+=s;d[t]=sum?s*t/sum:1}
  let tau=-1;for(let t=minT;t<=maxT;t++){if(d[t]<.12){while(t+1<=maxT&&d[t+1]<d[t])t++;tau=t;break}}
- if(tau<0)return null;
- if(tau>minT&&tau<maxT){const a=d[tau-1],b=d[tau],c=d[tau+1],den=a-2*b+c;if(den)tau+=.5*(a-c)/den}return sr/tau}
+ if(tau<0)return null;if(tau>minT&&tau<maxT){const a=d[tau-1],b=d[tau],c=d[tau+1],den=a-2*b+c;if(den)tau+=.5*(a-c)/den}return sr/tau}
+function rms(an,buf){an.getFloatTimeDomainData(buf);let r=0;for(let i=0;i<buf.length;i++)r+=buf[i]*buf[i];return Math.sqrt(r/buf.length)}
+function pitchNow(minHz=70){if(rms(anT,tbuf)<.006)return null;const f=yin(tbuf,ac.sampleRate,1400,minHz);return f?69+12*Math.log2(f/440):null}
 
 /* Chroma + Akkord-Vorlagen */
-const TPL=[];for(let r=0;r<12;r++){TPL.push({n:NAMES[r],r,iv:[0,4,7]});TPL.push({n:NAMES[r]+'m',r,iv:[0,3,7]});TPL.push({n:NAMES[r]+'7',r,iv:[0,4,7,10]})}
-TPL.forEach(t=>{t.v=new Array(12).fill(0);t.iv.forEach((i,k)=>t.v[(t.r+i)%12]=k===0?1.2:1)});
-function chroma(){analyser.getFloatFrequencyData(fbuf);const sr=ac.sampleRate,bw=sr/FFT,c=new Array(12).fill(0);
- for(let i=Math.ceil(75/bw);i<Math.min(fbuf.length,1600/bw);i++){const db=fbuf[i];if(db<-85)continue;const p=Math.pow(10,db/20);const m=69+12*Math.log2(i*bw/440);const pc=((Math.round(m)%12)+12)%12;c[pc]+=p*p}
- const s=Math.sqrt(c.reduce((a,b)=>a+b*b,0));return s?c.map(v=>v/s):null}
-function bestChord(c){let best=null,bv=0;for(const t of TPL){const n=Math.sqrt(t.v.reduce((a,b)=>a+b*b,0));let d=0;for(let i=0;i<12;i++)d+=c[i]*t.v[i];d/=n;if(d>bv){bv=d;best=t}}return{t:best,score:bv}}
+const TPL=[];for(let r=0;r<12;r++){TPL.push({q:'',r,iv:[0,4,7]});TPL.push({q:'m',r,iv:[0,3,7]});TPL.push({q:'7',r,iv:[0,4,7,10]})}
+TPL.forEach(t=>{t.v=new Array(12).fill(0);t.iv.forEach((i,k)=>t.v[(t.r+i)%12]=k===0?1.2:1);t.n=Math.sqrt(t.v.reduce((a,b)=>a+b*b,0));t.name=NAMES[t.r]+t.q});
+function chroma(){anF.getFloatFrequencyData(fbuf);const bw=ac.sampleRate/8192,c=new Array(12).fill(0);
+ for(let i=Math.ceil(75/bw);i<Math.min(fbuf.length,1600/bw);i++){const db=fbuf[i];if(db<-85)continue;const p=Math.pow(10,db/20);const m=69+12*Math.log2(i*bw/440);c[((Math.round(m)%12)+12)%12]+=p*p}
+ return c}
+const norm=c=>{const s=Math.sqrt(c.reduce((a,b)=>a+b*b,0));return s?c.map(v=>v/s):null};
+const sim=(c,t)=>{let d=0;for(let i=0;i<12;i++)d+=c[i]*t.v[i];return d/t.n};
+function bestChord(c){let best=null,bv=0;for(const t of TPL){const d=sim(c,t);if(d>bv){bv=d;best=t}}return{t:best,score:bv}}
+/* klingender Akkord eines Griffs mit Kapo */
+function sounding(name,capo){const sh=SHAPES[name];const rpc=(OPEN[sh.r]+sh.f[sh.r]+capo)%12;return TPL.find(t=>t.r===rpc&&t.q===qual(name))}
+const shapeName=(t,capo)=>NAMES[(t.r-capo+12)%12]+t.q;
 
-let hist=[],chordHist=[],capoRun=null;
-function loop(){requestAnimationFrame(loop);if(!micOn)return;
- analyser.getFloatTimeDomainData(tbuf);let r=0;for(let i=0;i<tbuf.length;i++)r+=tbuf[i]*tbuf[i];r=Math.sqrt(r/tbuf.length);
- if(r<.006){hist=[];return}
- const f=yin(tbuf,ac.sampleRate);
- if(f){const m=69+12*Math.log2(f/440);hist.push(m);if(hist.length>5)hist.shift();const s=[...hist].sort((a,b)=>a-b),mm=s[Math.floor(s.length/2)];
-  const near=Math.round(mm),cents=Math.round((mm-near)*100);$('#note').textContent=NAMES[((near%12)+12)%12]+(Math.floor(near/12)-1);
-  $('#needle').style.left=(50+Math.max(-50,Math.min(50,cents)))+'%';$('#needle').className=Math.abs(cents)<=5?'in':'';
-  $('#hz').textContent=f.toFixed(1)+' Hz · '+(cents>0?'+':'')+cents+' Cent';
-  let si=-1,bd=3;STR.forEach((x,i)=>{const d=Math.abs(x.m-mm);if(d<bd){bd=d;si=i}});document.querySelectorAll('.str').forEach((e,i)=>e.classList.toggle('on',i===si));
-  if(hist.length>=4&&R.tuner!==true){R.tuner=true;render()}}
- const c=chroma();if(!c)return;const {t,score}=bestChord(c);
- chordHist.push(t.n);if(chordHist.length>12)chordHist.shift();
- const cnt={};chordHist.forEach(n=>cnt[n]=(cnt[n]||0)+1);const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
- if(score>.75&&top[1]>=8){const capo=+$('#capo').value;const shape=TPL.find(x=>x.n===top[0]);const sr=(shape.r-capo+12)%12;const sname=NAMES[sr]+shape.n.slice(NAMES[shape.r].length);
-  $('#chord').textContent=capo?sname:top[0];$('#chordInfo').textContent=capo?`klingt als ${top[0]} · Griffbild ${sname} mit Kapo ${capo}`:`klingt als ${top[0]}`;
-  if(R.chord!==true){R.chord=true;render()}
-  if(capoRun&&performance.now()-capoRun<8000){const want=(7+capo)%12;const ok=shape.r===want&&!shape.n.endsWith('m');
-   if(ok){$('#capoMsg').innerHTML='<span class="y">✓ Kapo sitzt richtig (G-Griff klingt als '+NAMES[want]+')</span>';R.capo=true;capoRun=null;render()}
-   else if(performance.now()-capoRun>5000){$('#capoMsg').innerHTML='<span class="n">✗ Erkannt: '+top[0]+'. Erwartet: '+NAMES[want]+'. Kapo-Bund oder Griff prüfen.</span>';R.capo=false;capoRun=null;render()}}}
- $('#conf').style.width=Math.round(score*100)+'%'}
-document.getElementById('strings').innerHTML=STR.map(s=>`<div class="str">${s.n}</div>`).join('');
-$('#capo').innerHTML=[0,1,2,3,4,5,6,7].map(n=>`<option value="${n}">${n?n+'. Bund':'ohne'}</option>`).join('');
-$('#capoBtn').onclick=()=>{chordHist=[];capoRun=performance.now();$('#capoMsg').textContent='Jetzt G-Griff anschlagen …'};
+/* Synth: gezupfter Ton */
+function pluck(midi,when,dur=1.2,vol=.18){const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();o.type='sawtooth';o.frequency.value=440*Math.pow(2,(midi-69)/12);
+ f.type='lowpass';f.frequency.setValueAtTime(3200,when);f.frequency.exponentialRampToValueAtTime(500,when+.4);
+ g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(vol,when+.005);g.gain.exponentialRampToValueAtTime(.001,when+dur);o.connect(f);f.connect(g);g.connect(master);o.start(when);o.stop(when+dur+.05)}
+function click(when,accent){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=accent?1800:1200;g.gain.setValueAtTime(.25,when);g.gain.exponentialRampToValueAtTime(.001,when+.05);o.connect(g);g.connect(master);o.start(when);o.stop(when+.06)}
+function strumSynth(name,capo,when,dir){const sh=SHAPES[name];let idx=[0,1,2,3,4,5].filter(i=>sh.f[i]>=0);if(dir==='U')idx=idx.reverse().slice(0,4);idx.forEach((i,k)=>pluck(OPEN[i]+sh.f[i]+capo,when+k*.012,.9,.07))}
 
-/* ---------- Spotify ---------- */
-const REDIR=location.origin+location.pathname;$('#redir').textContent=REDIR;
+/* =================== SPOTIFY =================== */
+const REDIR=location.origin+location.pathname.replace(/(index|test)\.html$/,'');
 const SCOPES='streaming user-read-email user-read-private user-read-playback-state user-modify-playback-state';
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
-$('#cid').value=ls.get('sh_cid')||'';
 const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-$('#loginBtn').onclick=async()=>{const cid=$('#cid').value.trim();if(!cid){$('#spMsg').textContent='Bitte zuerst die Client ID eintragen.';return}ls.set('sh_cid',cid);
- const arr=new Uint8Array(48);crypto.getRandomValues(arr);const ver=b64u(arr);ls.set('sh_ver',ver);
+const spot={ready:false,player:null,dev:null,st:null,stAt:0,uri:{},name:''};
+async function spotLogin(){let cid=ls.get('sh_cid');if(!cid){cid=(prompt('Client ID der Spotify-App (aus dem Spotify-Entwicklerbereich):')||'').trim();if(!cid)return;ls.set('sh_cid',cid)}
+ const arr=new Uint8Array(48);crypto.getRandomValues(arr);const ver=b64u(arr);ls.set('sh_ver',ver);ls.del('sh_return');
  const ch=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ver)));
- location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({response_type:'code',client_id:cid,scope:SCOPES,code_challenge_method:'S256',code_challenge:ch,redirect_uri:REDIR})};
-
+ location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({response_type:'code',client_id:cid,scope:SCOPES,code_challenge_method:'S256',code_challenge:ch,redirect_uri:REDIR,show_dialog:'true'})}
 async function tokenReq(body){const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(body)});const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.error||r.status);
  ls.set('sh_tok',j.access_token);ls.set('sh_exp',String(Date.now()+(j.expires_in-60)*1000));if(j.refresh_token)ls.set('sh_ref',j.refresh_token);return j.access_token}
 async function token(){if(ls.get('sh_tok')&&Date.now()<+ls.get('sh_exp'))return ls.get('sh_tok');const rf=ls.get('sh_ref');if(!rf)return null;
  try{return await tokenReq({grant_type:'refresh_token',refresh_token:rf,client_id:ls.get('sh_cid')})}catch(e){ls.del('sh_ref');return null}}
 async function api(path,opt={}){const t=await token();const r=await fetch('https://api.spotify.com/v1'+path,{...opt,headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'}});if(r.status===204)return{};const txt=await r.text();let j={};try{j=JSON.parse(txt)}catch(e){}if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));return j}
-
-async function drmCheck(){try{if(!navigator.requestMediaKeySystemAccess)throw 0;await navigator.requestMediaKeySystemAccess('com.widevine.alpha',[{initDataTypes:['cenc'],audioCapabilities:[{contentType:'audio/mp4;codecs="mp4a.40.2"'}]}]);R.drm=true;$('#drmChip').textContent='Widevine verfügbar';$('#drmChip').className='chip ok'}
- catch(e){R.drm=false;$('#drmChip').textContent='kein Widevine – Spotify spielt hier wohl nicht';$('#drmChip').className='chip bad'}render()}
-drmCheck();
-
-let player,devId=null,st=null,stAt=0;
-function initPlayer(){window.onSpotifyWebPlaybackSDKReady=()=>{
- player=new Spotify.Player({name:'Saitenheld',getOAuthToken:async cb=>cb(await token()),volume:.6});
- player.addListener('ready',({device_id})=>{devId=device_id;R.spReady=true;$('#spChip').textContent='Player bereit';$('#spChip').className='chip ok';$('#playBtn').disabled=false;$('#pauseBtn').disabled=false;render()});
- player.addListener('not_ready',()=>{$('#spChip').textContent='Player offline'});
- ['initialization_error','authentication_error','account_error','playback_error'].forEach(ev=>player.addListener(ev,({message})=>{$('#spMsg').textContent=ev+': '+message;if(ev!=='playback_error'){R.spReady=false;$('#spChip').className='chip bad';$('#spChip').textContent='Fehler'}else R.spPlay=false;render()}));
- player.addListener('player_state_changed',s=>{st=s;stAt=performance.now();if(s&&s.track_window.current_track){const t=s.track_window.current_track;$('#track').textContent=t.name+' – '+t.artists.map(a=>a.name).join(', ')}});
- player.connect()};
- const sc=document.createElement('script');sc.src='https://sdk.scdn.co/spotify-player.js';document.head.appendChild(sc)}
-
-$('#playBtn').onclick=async()=>{try{if(player.activateElement)await player.activateElement();
-  const q=await api('/search?'+new URLSearchParams({q:'Last Christmas Glee Cast',type:'track',limit:'1'}));const tr=q.tracks&&q.tracks.items[0];if(!tr)throw new Error('Testsong nicht gefunden');
-  await api('/me/player/play?device_id='+devId,{method:'PUT',body:JSON.stringify({uris:[tr.uri]})});R.spPlay=true;render();
-  const p0=[];const chk=setInterval(async()=>{const s=await player.getCurrentState();if(s&&!s.paused)p0.push(s.position);if(p0.length>=3){clearInterval(chk);R.spSync=p0[2]>p0[0];render()}},700)}
- catch(e){R.spPlay=false;$('#spMsg').textContent='Wiedergabe: '+e.message;render()}};
-$('#pauseBtn').onclick=()=>player&&player.togglePlay();
-$('#vol').oninput=e=>player&&player.setVolume(e.target.value/100);
-(function tick(){requestAnimationFrame(tick);if(!st)return;const p=st.position+(st.paused?0:performance.now()-stAt);const s=p/1000;$('#pos').textContent=Math.floor(s/60)+':'+(s%60).toFixed(1).padStart(4,'0')})();
-
+function spotChipUpdate(){const c=$('#spotChip');if(!c)return;c.textContent=spot.ready?'Spotify: '+(spot.name||'bereit'):(ls.get('sh_ref')?'Spotify: verbindet …':'Spotify: nicht verbunden');c.className='chip'+(spot.ready?' ok':'');$('#spotBtn').textContent=spot.ready?'Konto wechseln':'Spotify verbinden'}
+$('#spotBtn').onclick=spotLogin;
+function initPlayer(){if(spot.player)return;window.onSpotifyWebPlaybackSDKReady=()=>{
+ const p=new Spotify.Player({name:'Saitenheld',getOAuthToken:async cb=>cb(await token()),volume:.7});spot.player=p;
+ p.addListener('ready',({device_id})=>{spot.dev=device_id;spot.ready=true;spotChipUpdate();if(view==='song')renderSong()});
+ p.addListener('not_ready',()=>{spot.ready=false;spotChipUpdate()});
+ ['initialization_error','authentication_error','account_error'].forEach(ev=>p.addListener(ev,({message})=>{spot.ready=false;spotChipUpdate();$('#spotChip').textContent='Spotify-Fehler: '+message;$('#spotChip').className='chip bad'}));
+ p.addListener('player_state_changed',s=>{spot.st=s;spot.stAt=performance.now()});
+ p.connect()};const sc=document.createElement('script');sc.src='https://sdk.scdn.co/spotify-player.js';document.head.appendChild(sc)}
+const spotPos=()=>{const s=spot.st;if(!s)return 0;return (s.position+(s.paused?0:performance.now()-spot.stAt))/1000};
+async function spotPlay(s,pos=0){if(spot.player.activateElement)await spot.player.activateElement();
+ let uri=spot.uri[s.id]||ls.get('sh_uri_'+s.id);if(!uri){const q=await api('/search?'+new URLSearchParams({q:s.q,type:'track',limit:'1'}));const tr=q.tracks&&q.tracks.items[0];if(!tr)throw new Error('Song nicht gefunden');uri=tr.uri;ls.set('sh_uri_'+s.id,uri)}spot.uri[s.id]=uri;
+ await api('/me/player/play?device_id='+spot.dev,{method:'PUT',body:JSON.stringify({uris:[uri],position_ms:Math.round(pos*1000)})});
+ const t0=performance.now();while(performance.now()-t0<6000){const st=await spot.player.getCurrentState();if(st&&!st.paused&&st.track_window.current_track){spot.st=st;spot.stAt=performance.now();return st}await new Promise(r=>setTimeout(r,120))}throw new Error('Wiedergabe startet nicht')}
+setInterval(async()=>{if(spot.player&&spot.ready&&(view==='play'||view==='tap')){const s=await spot.player.getCurrentState();if(s){spot.st=s;spot.stAt=performance.now()}}},800);
 (async()=>{const q=new URLSearchParams(location.search);
- if(q.get('error')){$('#spMsg').textContent='Anmeldung abgebrochen: '+q.get('error');R.spLogin=false;render()}
- if(q.get('code')){try{await tokenReq({grant_type:'authorization_code',code:q.get('code'),redirect_uri:REDIR,client_id:ls.get('sh_cid'),code_verifier:ls.get('sh_ver')})}catch(e){$('#spMsg').textContent='Token-Fehler: '+e.message;R.spLogin=false;render()}history.replaceState(null,'',REDIR)}
- if(await token()){R.spLogin=true;$('#spChip').textContent='angemeldet, Player startet …';try{const me=await api('/me');$('#spMsg').textContent='Angemeldet als '+(me.display_name||me.id)+(me.product?' · Abo: '+me.product:'')}catch(e){}render();initPlayer()}})();
+ if(q.get('code')){try{await tokenReq({grant_type:'authorization_code',code:q.get('code'),redirect_uri:REDIR,client_id:ls.get('sh_cid'),code_verifier:ls.get('sh_ver')})}catch(e){alert('Spotify-Anmeldung fehlgeschlagen: '+e.message)}
+  history.replaceState(null,'',REDIR);if(ls.get('sh_return')==='test'){ls.del('sh_return');location.replace(REDIR+'test.html');return}}
+ if(await token()){try{const me=await api('/me');spot.name=me.display_name||me.id}catch(e){}initPlayer();spotChipUpdate()}})();
 
-$('#copyBtn').onclick=()=>{const t='Saitenheld-Test\n'+[...document.querySelectorAll('#res li')].map(li=>li.children[0].textContent+': '+li.children[1].textContent).join('\n')+'\nUA: '+navigator.userAgent;
- (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$('#copyMsg').textContent='Kopiert!',()=>{prompt('Bitte kopieren:',t)})};
+/* =================== ZEITPLAN =================== */
+function buildRun(s,part,mode){
+ const capo=s.capo,cyc=[];s.prog.forEach(([c,n])=>{for(let i=0;i<n;i++)cyc.push(c)});
+ let bar,t0,nBars,lead=0;
+ if(mode==='practice'){const bpm=S.set.bpm[s.id]||Math.round(s.bpm*.65);bar=240/bpm;lead=bar;t0=lead;nBars=cyc.length*S.set.len}
+ else{const tm=S.timing[s.id]||{t0:0,bar:240/s.bpm};bar=tm.bar;t0=tm.t0;const dur=spot.st&&spot.st.duration?spot.st.duration/1000:220;nBars=Math.floor((dur-t0)/bar)}
+ const bars=[],ev=[];
+ for(let i=0;i<nBars;i++){const c=cyc[i%cyc.length],bt=t0+i*bar,sh=SHAPES[c];bars.push({i,c,t:bt,end:bt+bar,ch:new Array(12).fill(0),ok:null,exp:sounding(c,capo)});
+  if(part==='chords')s.strum.forEach(x=>ev.push({t:bt+x.b*bar/4,d:x.d,ghost:!!x.ghost,bar:i,kind:'strum'}));
+  else if(part==='bass'){ev.push({t:bt,str:sh.r,fret:sh.f[sh.r],bar:i,kind:'note'});ev.push({t:bt+bar/2,str:sh.fifth[0],fret:sh.fifth[1],bar:i,kind:'note'})}
+  else{const seq=[sh.r,3,4,5,4,3,4,3];seq.forEach((st,k)=>ev.push({t:bt+k*bar/8,str:st,fret:sh.f[st],bar:i,kind:'note'}))}}
+ ev.forEach(e=>{if(e.kind==='note')e.midi=OPEN[e.str]+e.fret+capo});
+ return{s,part,mode,capo,bar,t0,lead,bars,ev,beat:bar/4,end:t0+nBars*bar+.6,lowHz:part==='chords'?70:Math.min(...ev.filter(e=>e.midi).map(e=>440*Math.pow(2,(e.midi-69)/12)))*.85}}
+
+/* =================== SPIEL =================== */
+let run=null,raf=0;
+const cv=$('#hw'),cx=cv.getContext('2d');
+function fit(){const r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);cx.setTransform(d,0,0,d,0,0)}
+window.addEventListener('resize',()=>{if(view==='play')fit()});
+
+$('#startBtn').onclick=async()=>{
+ if(S.set.mode==='concert'&&!spot.ready){alert('Bitte zuerst auf der Startseite Spotify verbinden.');return}
+ if(!await startMic())return;
+ if(!capoChecked[song.id]&&song.capo){const ok=await capoCheck(song);if(ok===null)return}
+ startRun()};
+$('#againBtn').onclick=()=>{go('song');$('#startBtn').click()};
+$('#stopBtn').onclick=()=>endRun(true);
+
+async function startRun(){
+ const mode=S.set.mode,part=S.set.part;go('play');fit();
+ $('#hHint').textContent=mode==='concert'?'Song startet …':'Einzählen …';
+ if(mode==='concert'){try{await spotPlay(song,0)}catch(e){alert('Spotify: '+e.message);go('song');return}}
+ run=buildRun(song,part,mode);run.wait=mode==='practice'&&part!=='chords'&&S.set.wait;
+ run.pt=0;run.last=performance.now();run.onsets=[];run.lastR=0;run.envR=0;run.lastOn=-9;run.waiting=null;run.hear='';run.frame=0;run.sched=0;
+ run.audio0=ac.currentTime+.15; // Übungs-Uhr in Audiozeit
+ $('#hHint').textContent=mode==='concert'?'Kopfhörer auf! Akkorde laufen synchron zum Song.':run.wait?'Die Bahn wartet, bis der richtige Ton kommt.':'Erster Takt ist Einzählen.';
+ cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+
+function clock(){if(run.mode==='concert')return spotPos()-S.lat;
+ if(!run.wait)return ac.currentTime-run.audio0;
+ const n=performance.now(),dt=(n-run.last)/1000;run.last=n;if(!run.waiting)run.pt+=dt;return run.pt}
+
+function scheduleAudio(now){if(run.mode!=='practice'||run.wait)return;const ahead=now+.25;const off=run.audio0;
+ while(run.sched*run.beat<ahead){const b=run.sched,t=b*run.beat;run.sched++;if(t<0)continue;const when=off+t;if(when<ac.currentTime)continue;
+  if(S.set.click)click(when,b%4===0);
+  if(S.set.back&&t>=run.t0){const bi=Math.floor((t-run.t0)/run.bar);const B=run.bars[bi];if(!B)continue;
+   if(run.part==='chords'){if(b%4===0)strumSynth(B.c,run.capo,when,'D')}else if(b%4===0){const sh=SHAPES[B.c];[0,1,2,3,4,5].filter(i=>sh.f[i]>=0).forEach(i=>pluck(OPEN[i]+sh.f[i]+run.capo,when,run.bar*.9,.035))}}}}
+
+function tick(){raf=requestAnimationFrame(tick);if(!run)return;const now=clock();run.frame++;scheduleAudio(now);
+ /* Onsets */
+ const r=rms(anO,obuf);run.envR=run.envR*.9+r*.1;
+ if(r>.012&&r>run.lastR*1.6+.004&&r>run.envR*1.4&&now-run.lastOn>.09){run.onsets.push(now);run.lastOn=now}
+ run.lastR=r;
+ /* Akkord / Ton */
+ if(run.part==='chords'){if(run.frame%3===0&&r>.006){const B=run.bars.find(b=>now>=b.t&&now<b.end);if(B){const c=chroma();for(let i=0;i<12;i++)B.ch[i]+=c[i]}
+   const cn=norm(chroma());if(cn){const {t,score}=bestChord(cn);if(score>.7)run.hear='Ich höre: '+shapeName(t,run.capo)}}}
+ else if(run.frame%2===0){const m=pitchNow(run.lowHz);if(m!=null){run.hear='Ich höre: '+NAMES[((Math.round(m-run.capo)%12)+12)%12];
+   for(const e of run.ev){if(e.hit!=null||e.kind!=='note')continue;if(e.t-now>.12)break;if(Math.abs(m-e.midi)<.6&&now>=e.t-.12&&(run.wait||now<=e.t+.3)){e.hit=true;e.late=run.wait&&e.arr!=null?now-e.arr:0}}
+   }}
+ /* Bewertung */
+ for(const e of run.ev){if(e.hit!=null)continue;
+  if(e.kind==='strum'){if(e.ghost){if(now>e.t+.2)e.hit=true;continue}
+   const i=run.onsets.findIndex(o=>o>=e.t-.09&&o<=e.t+.17);if(i>=0){e.hit=true;run.onsets.splice(i,1)}else if(now>e.t+.17)e.hit=false}
+  else if(run.wait){if(now>=e.t&&!e.hit){if(e.arr==null)e.arr=now;run.waiting=e;break}}
+  else if(now>e.t+.3)e.hit=false}
+ if(run.waiting&&run.waiting.hit)run.waiting=null;
+ run.onsets=run.onsets.filter(o=>o>now-1);
+ for(const B of run.bars)if(B.ok==null&&now>B.end+.05){const c=norm(B.ch);if(!c)B.ok=false;else{const {t,score}=bestChord(c);const se=sim(c,B.exp);B.ok=(t===B.exp)||se>=score*.9;B.heard=t}}
+ /* HUD */
+ const cur=run.bars.find(b=>now>=b.t&&now<b.end)||(now<run.t0?run.bars[0]:null),nxt=cur?run.bars[cur.i+1]:null;
+ $('#hNow').textContent=cur?cur.c:'–';$('#hNext').textContent=nxt?'dann '+nxt.c:'';
+ const bi=Math.floor((now-(run.t0%run.bar))/run.beat);$$('#hBeat span').forEach((s,i)=>s.classList.toggle('on',now>=0&&((bi%4)+4)%4===i));
+ $('#hBar').textContent=now<run.t0?(run.mode==='practice'?'Einzählen: '+(Math.max(1,Math.floor(now/run.beat)+1)):'gleich geht’s los …'):cur?`Takt ${cur.i+1} von ${run.bars.length}`:'';
+ $('#hHear').textContent=run.hear||' ';
+ $('#hScore').textContent=pct()+' %';
+ draw(now);
+ if(now>run.end)endRun(false)}
+
+function pct(){const R=run;let tot=0,got=0;
+ if(R.part==='chords'){for(const B of R.bars){if(B.ok==null)continue;const ev=R.ev.filter(e=>e.bar===B.i&&!e.ghost);const h=ev.filter(e=>e.hit).length;tot+=1;got+=(B.ok?.5:0)+.5*(ev.length?h/ev.length:0)}}
+ else for(const e of R.ev){if(e.hit==null)continue;tot++;if(e.hit)got+=R.wait?(e.late>1.5?.5:1):1}
+ return tot?Math.round(got/tot*100):0}
+
+function draw(now){const W=cv.clientWidth,H=cv.clientHeight,R=run;cx.clearRect(0,0,W,H);
+ const px=W/(R.bar*2.2),hx=W*.2,X=t=>hx+(t-now)*px;
+ if(R.part==='chords'){const top=24,bh=H-48;
+  for(const B of R.bars){const x1=X(B.t),x2=X(B.end);if(x2<-10||x1>W+10)continue;
+   cx.fillStyle=B.ok==null?'#1f1812':B.ok?'#173322':'#3a1a1a';cx.fillRect(x1+2,top,x2-x1-4,bh);
+   cx.strokeStyle='#3b2e22';cx.strokeRect(x1+2,top,x2-x1-4,bh);
+   cx.fillStyle='#f2a33a';cx.font='800 30px "Barlow Condensed",sans-serif';cx.fillText(B.c,Math.min(Math.max(x1+12,8),x2-60),top+34);
+   for(let k=1;k<4;k++){const xb=X(B.t+k*R.beat);cx.fillStyle='#2e241b';cx.fillRect(xb,top+bh-26,1,20)}}
+  for(const e of R.ev){const x=X(e.t);if(x<-20||x>W+20)continue;const y=top+bh*.62;
+   cx.globalAlpha=e.ghost?.3:1;cx.fillStyle=e.hit===true&&!e.ghost?'#5be38a':e.hit===false?'#ff5a5a':'#35d0ba';
+   cx.font='800 34px "Barlow Condensed",sans-serif';cx.textAlign='center';cx.fillText(e.d==='D'?'↓':'↑',x,y+12);cx.textAlign='left';cx.globalAlpha=1}}
+ else{const top=18,lh=(H-36)/6;
+  for(let s=0;s<6;s++){const y=top+lh*(5-s)+lh/2;cx.fillStyle='#3b2e22';cx.fillRect(0,y,W,1+(s<3?1:0));cx.fillStyle='#b3a291';cx.font='700 14px Barlow,sans-serif';cx.fillText(['E','A','D','G','H','e'][s],6,y+5)}
+  for(const B of R.bars){const x=X(B.t);if(x<-60||x>W+10)continue;cx.fillStyle='#2e241b';cx.fillRect(x,top,1,H-36);cx.fillStyle='#f2a33a';cx.font='800 20px "Barlow Condensed",sans-serif';cx.fillText(B.c,x+5,top+16)}
+  for(const e of R.ev){const x=X(e.t);if(x<-20||x>W+20)continue;const y=top+lh*(5-e.str)+lh/2,r=Math.min(17,lh*.42);
+   cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle=e.hit===true?'#5be38a':e.hit===false?'#ff5a5a':SCOL[e.str];cx.fill();
+   if(R.waiting===e){cx.strokeStyle='#fff';cx.lineWidth=3;cx.stroke();cx.lineWidth=1}
+   cx.fillStyle='#1c0f00';cx.font='800 '+Math.round(r*1.2)+'px "Barlow Condensed",sans-serif';cx.textAlign='center';cx.fillText(String(e.fret),x,y+r*.42);cx.textAlign='left'}}
+ cx.fillStyle='#ffd35c';cx.fillRect(hx-1.5,0,3,H)}
+
+function endRun(abort){if(!run)return;cancelAnimationFrame(raf);const R=run;run=null;
+ if(R.mode==='concert'&&spot.player)spot.player.pause().catch(()=>{});
+ if(abort){go('song');return}
+ run=R;const p=pct();run=null;
+ const k=R.s.id+':'+R.part+':'+R.mode;const prev=S.best[k];if(prev==null||p>prev)S.best[k]=p;markPracticed();save();
+ const st=starsOf(p);$('#rTitle').textContent=R.s.title+' · '+PARTS[R.part].n+' · '+MODES[R.mode].n;$('#rStars').innerHTML=starHtml(st);$('#rPct').textContent=p+' %';
+ let txt=prev==null||p>prev?'Neuer Bestwert!':'Bestwert bleibt bei '+prev+' %.';
+ if(R.part==='chords'){const ok=R.bars.filter(b=>b.ok).length;const miss={};R.bars.filter(b=>b.ok===false).forEach(b=>miss[b.c]=(miss[b.c]||0)+1);const worst=Object.entries(miss).sort((a,b)=>b[1]-a[1])[0];
+  txt+=` Akkord richtig in ${ok} von ${R.bars.length} Takten.`+(worst?` Am häufigsten daneben: ${worst[0]}.`:'')}
+ if(st<3&&R.mode==='practice')txt+=' Tipp: Tempo erst steigern, wenn 3 Sterne klappen.';
+ $('#rTxt').textContent=txt;go('result')}
+
+/* =================== KAPO-CHECK =================== */
+const capoChecked={};
+function capoCheck(s){return new Promise(res=>{const m=$('#capoModal');m.classList.remove('hidden');
+ const want=(7+s.capo)%12;$('#capoTxt').innerHTML=`Kapo in den <b>${s.capo}. Bund</b> setzen und einen <b>G-Griff</b> kräftig anschlagen.`;$('#capoChord').textContent='…';$('#capoMsg').textContent=' ';
+ const hist=[];let done=false,t0=performance.now();
+ const fin=v=>{if(done)return;done=true;m.classList.add('hidden');cancelAnimationFrame(id);res(v)};
+ $('#capoSkip').onclick=()=>fin(false);
+ let id=0;const loop=()=>{id=requestAnimationFrame(loop);if(rms(anO,obuf)<.006)return;const c=norm(chroma());if(!c)return;const {t,score}=bestChord(c);if(score<.72)return;hist.push(t);if(hist.length>14)hist.shift();
+  const cnt=new Map();hist.forEach(x=>cnt.set(x,(cnt.get(x)||0)+1));const [top,n]=[...cnt.entries()].sort((a,b)=>b[1]-a[1])[0];if(n<9)return;
+  $('#capoChord').textContent=shapeName(top,s.capo);
+  if(top.r===want&&top.q===''){$('#capoMsg').innerHTML='<span style="color:var(--ok)">✓ Kapo sitzt. Los geht’s!</span>';capoChecked[s.id]=true;cancelAnimationFrame(id);setTimeout(()=>fin(true),900);return}
+  else{const fret=((top.r-7)%12+12)%12;$('#capoMsg').innerHTML=`<span style="color:var(--bad)">Klingt wie G-Griff mit Kapo ${fret===0?'ohne':fret+'. Bund'}${top.q?' (oder anderer Griff)':''} – bitte prüfen.</span>`}};
+ loop()})}
+
+/* =================== STIMMGERÄT =================== */
+const STR=[{n:'E',m:40},{n:'A',m:45},{n:'D',m:50},{n:'G',m:55},{n:'H',m:59},{n:'e',m:64}];
+$('#strings').innerHTML=STR.map(s=>`<div class="str">${s.n}</div>`).join('');
+let tunerOn=false;
+async function startTuner(){if(!await startMic())return;tunerOn=true;const hist=[];const loop=()=>{if(!tunerOn||view!=='tuner')return;requestAnimationFrame(loop);const m0=pitchNow();if(m0==null){hist.length=0;return}hist.push(m0);if(hist.length>5)hist.shift();
+ const m=[...hist].sort((a,b)=>a-b)[Math.floor(hist.length/2)];let si=0,bd=99;STR.forEach((x,i)=>{const d=Math.abs(x.m-m);if(d<bd){bd=d;si=i}});
+ const cents=Math.round((m-STR[si].m)*100);$('#tNote').textContent=bd<3?STR[si].n+(Math.abs(cents)<=5?' ✓':cents<0?' ↑':' ↓'):NAMES[((Math.round(m)%12)+12)%12];
+ $('#tNeedle').style.left=(50+Math.max(-50,Math.min(50,cents/2)))+'%';$('#tNeedle').className=Math.abs(cents)<=5?'in':'';
+ $('#tHz').textContent=(440*Math.pow(2,(m-69)/12)).toFixed(1)+' Hz · '+(cents>0?'+':'')+cents+' Cent'+(Math.abs(cents)>5?(cents<0?' · zu tief, höher drehen':' · zu hoch, tiefer drehen'):'');
+ $$('#strings .str').forEach((e,i)=>e.classList.toggle('on',i===si))};loop()}
+$('#tunerBtn').onclick=()=>go('tuner');
+
+/* =================== MITKLOPFEN =================== */
+let taps=[],tapRaf=0;
+function renderTap(){taps=[];$('#tapIntro').innerHTML=`Song läuft über Spotify. Tippe auf jede <b>„1“</b> (Taktanfang), beginnend mit dem ersten <b>${song.prog[0][0]}</b>-Akkord – mindestens 8-mal, gern länger. Am Computer geht auch die Leertaste.`;
+ $('#tapInfo').textContent=spot.ready?' ':'Erst auf der Startseite Spotify verbinden.';$('#tapPlay').disabled=!spot.ready;$('#tapHit').disabled=true;$('#tapSave').disabled=true;$('#latV').textContent=S.lat.toFixed(2).replace('.',',')+' s'}
+$('#tapBtn').onclick=()=>go('tap');$('#tapBack').onclick=()=>go('song');
+$('#tapPlay').onclick=async()=>{try{taps=[];await spotPlay(song,0);$('#tapHit').disabled=false;const loop=()=>{tapRaf=requestAnimationFrame(loop);const p=spotPos();$('#tapPos').textContent=Math.floor(p/60)+':'+String(Math.floor(p%60)).padStart(2,'0')};cancelAnimationFrame(tapRaf);loop()}catch(e){$('#tapInfo').textContent='Spotify: '+e.message}};
+function tapStopPlay(){cancelAnimationFrame(tapRaf);if(spot.player)spot.player.pause().catch(()=>{})}
+$('#tapStop').onclick=tapStopPlay;
+function fitTaps(){if(taps.length<4)return null;const guess=240/song.bpm;const n=taps.map(t=>Math.round((t-taps[0])/guess));
+ const N=n.length,mx=n.reduce((a,b)=>a+b)/N,my=taps.reduce((a,b)=>a+b)/N;let sxx=0,sxy=0;n.forEach((x,i)=>{sxx+=(x-mx)**2;sxy+=(x-mx)*(taps[i]-my)});const b=sxx?sxy/sxx:guess;const a=my-b*mx;
+ const err=Math.sqrt(taps.reduce((s,t,i)=>s+(t-(a+b*n[i]))**2,0)/N);return{t0:a,bar:b,n:N,err}}
+function tapNow(){if($('#tapHit').disabled)return;taps.push(spotPos());const f=fitTaps();
+ $('#tapInfo').textContent=f?`${f.n} Taps · ${(240/f.bar).toFixed(1)} BPM · Start bei ${f.t0.toFixed(2)} s · Streuung ${(f.err*1000|0)} ms`+(f.err>.08?' – etwas ungleichmäßig, einfach weiter tippen':''):`${taps.length} Taps …`;$('#tapSave').disabled=!(f&&f.n>=8)}
+$('#tapHit').onclick=tapNow;
+document.addEventListener('keydown',e=>{if(view==='tap'&&(e.code==='Space'||e.code==='Enter')&&!e.repeat){e.preventDefault();tapNow()}});
+$('#tapSave').onclick=()=>{const f=fitTaps();if(!f)return;S.timing[song.id]={t0:+f.t0.toFixed(3),bar:+f.bar.toFixed(4),n:f.n};save();tapStopPlay();$('#tapInfo').textContent='Gespeichert ✓';setTimeout(()=>go('song'),700)};
+$('#tapReset').onclick=()=>{taps=[];$('#tapInfo').textContent='Zurückgesetzt.';$('#tapSave').disabled=true};
+const setLat=d=>{S.lat=Math.round((S.lat+d)*100)/100;save();$('#latV').textContent=S.lat.toFixed(2).replace('.',',')+' s'};
+$('#latM').onclick=()=>setLat(-.05);$('#latP').onclick=()=>setLat(.05);
+
+/* =================== FORTSCHRITT =================== */
+$('#progBtn').onclick=()=>{$('#progModal').classList.remove('hidden');$('#impMsg').textContent=''};
+$('#progClose').onclick=()=>$('#progModal').classList.add('hidden');
+$('#cpy').onclick=()=>{const {lat,...rest}=S;const c='SH1:'+btoa(unescape(encodeURIComponent(JSON.stringify(rest))));$('#code').value=c;$('#code').select();
+ (navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>$('#impMsg').textContent='Kopiert!',()=>$('#impMsg').textContent='Markiert – jetzt kopieren.')};
+$('#imp').onclick=()=>{try{const t=$('#code').value.trim();if(!t.startsWith('SH1:'))throw 0;const v=JSON.parse(decodeURIComponent(escape(atob(t.slice(4)))));
+ for(const [k,p] of Object.entries(v.best||{}))if(S.best[k]==null||p>S.best[k])S.best[k]=p;
+ Object.assign(S.days,v.days||{});if(v.streak&&(v.streak.last>S.streak.last||(v.streak.last===S.streak.last&&v.streak.n>S.streak.n)))S.streak=v.streak;
+ for(const [k,tm] of Object.entries(v.timing||{}))if(!S.timing[k]||(tm.n||0)>(S.timing[k].n||0))S.timing[k]=tm;
+ save();renderHome();$('#impMsg').textContent='Übernommen ✓'}catch(e){$('#impMsg').textContent='Code ungültig.'}};
+
+renderHome();
+window.__SH={SONGS,SHAPES,buildRun,sounding,TPL,yin,get S(){return S},get run(){return run},get ac(){return ac}};
 </script>
 </body>
 </html>
