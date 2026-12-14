@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0a08">
+<title>Saitenheld · Gerätetest</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23f2a33a%22/%3E%3Cg stroke=%22%230d0a08%22 stroke-width=%222%22%3E%3Cpath d=%22M5 9h22M5 13h22M5 17h22M5 21h22%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#0d0a08;--card:#1a1410;--line:#3b2e22;--ink:#f6efe6;--mute:#b3a291;--amber:#f2a33a;--teal:#35d0ba;--ok:#5be38a;--bad:#ff5a5a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(900px 420px at 10% -10%,#4a2a10 0,transparent 60%),radial-gradient(800px 420px at 100% 0,#0e3b36 0,transparent 55%),var(--bg);min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+h1,h2{font-family:'Barlow Condensed',sans-serif;line-height:1.05;margin:0}
+h1{font-size:40px;font-weight:800;letter-spacing:.01em}h1 span{color:var(--amber)}
+h2{font-size:24px;font-weight:800;margin-bottom:6px}
+p{margin:6px 0}.mute{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:700 17px 'Barlow Condensed',sans-serif;color:var(--ink);background:#2a2018;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer}
+button.hot{background:linear-gradient(180deg,#ffbd5c,#e98a1c);border-color:#ffd08a;color:#1c0f00}
+button.cool{background:linear-gradient(180deg,#54e3cf,#1fa995);border-color:#9af0e3;color:#00201b}
+button:disabled{opacity:.4}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+input,select{font:16px Barlow,sans-serif;color:var(--ink);background:#120d09;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 10px}
+input{flex:1 1 260px}
+code{font-size:14px;background:#120d09;border:1px solid var(--line);border-radius:6px;padding:2px 6px;word-break:break-all}
+.chip{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.chip.ok{color:var(--ok);border-color:#2f6b45}.chip.bad{color:var(--bad);border-color:#6b2f2f}
+.tuner{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}
+.str{text-align:center;border:1px solid var(--line);border-radius:10px;padding:6px 0;font:800 20px 'Barlow Condensed',sans-serif;color:var(--mute)}
+.str.on{color:#1c0f00;background:var(--amber);border-color:var(--amber)}
+.big{font:800 64px/1 'Barlow Condensed',sans-serif;text-align:center;margin-top:12px}
+.meter{position:relative;height:34px;margin-top:8px;border-radius:10px;background:linear-gradient(90deg,#3a1d1d,#2a2018 35%,#1d3a2b 50%,#2a2018 65%,#3a1d1d)}
+.meter i{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--mute)}
+.meter b{position:absolute;top:3px;bottom:3px;width:8px;margin-left:-4px;border-radius:4px;background:var(--amber);left:50%;transition:left .08s}
+.meter b.in{background:var(--ok)}
+.hz{text-align:center;color:var(--mute);font-variant-numeric:tabular-nums}
+.chord{font:800 56px/1 'Barlow Condensed',sans-serif;text-align:center;margin-top:12px;color:var(--teal)}
+.bar{height:8px;border-radius:4px;background:#2a2018;overflow:hidden;margin-top:6px}.bar>div{height:100%;width:0;background:var(--teal)}
+.pos{font:800 34px 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums}
+ul.res{list-style:none;padding:0;margin:8px 0 0}ul.res li{padding:6px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+ul.res li span:last-child{font-weight:700;text-align:right}
+.y{color:var(--ok)}.n{color:var(--bad)}.q{color:var(--mute)}
+ol{padding-left:20px;margin:6px 0}
+@media (prefers-reduced-motion:reduce){.meter b{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Saiten<span>held</span> · Gerätetest</h1>
+<p class="mute">Prüft auf diesem Gerät, ob Mikrofon, Stimmgerät, Akkorderkennung und Spotify funktionieren. Am Ende das Ergebnis kopieren und an Claude schicken.</p>
+
+<section class="card" aria-labelledby="h1t">
+<h2 id="h1t">1 · Mikrofon &amp; Stimmgerät</h2>
+<p class="mute">Ohne Kopfhörermusik testen. Einzelne leere Saite anschlagen.</p>
+<div class="row"><button class="hot" id="micBtn">Mikro starten</button><span class="chip" id="micChip">Mikro aus</span></div>
+<div class="tuner" id="strings"></div>
+<div class="big" id="note">–</div>
+<div class="meter" aria-hidden="true"><i></i><b id="needle"></b></div>
+<p class="hz" id="hz">&nbsp;</p>
+</section>
+
+<section class="card" aria-labelledby="h2t">
+<h2 id="h2t">2 · Akkord &amp; Kapo-Check</h2>
+<p class="mute">Kapo einstellen, dann einen <b>G-Griff</b> kräftig anschlagen und klingen lassen.</p>
+<div class="row"><label for="capo">Kapo</label><select id="capo"></select><button class="cool" id="capoBtn" disabled>Kapo-Check starten</button></div>
+<div class="chord" id="chord">–</div>
+<p class="hz" id="chordInfo">&nbsp;</p>
+<div class="bar"><div id="conf"></div></div>
+<p id="capoMsg" class="mute" style="text-align:center"></p>
+</section>
+
+<section class="card" aria-labelledby="h3t">
+<h2 id="h3t">3 · Spotify</h2>
+<p class="mute">Nur mit Spotify Premium. Einmalig vorher eine Entwickler-App anlegen (Anleitung von Claude). Als Redirect-URI dort genau diese Adresse eintragen:</p>
+<p><code id="redir"></code></p>
+<div class="row"><input id="cid" placeholder="Client ID der Spotify-App" autocomplete="off" spellcheck="false" aria-label="Client ID"><button class="hot" id="loginBtn">Mit Spotify anmelden</button></div>
+<div class="row"><span class="chip" id="drmChip">DRM wird geprüft …</span><span class="chip" id="spChip">nicht angemeldet</span></div>
+<div class="row"><button class="cool" id="playBtn" disabled>Testsong abspielen</button><button id="pauseBtn" disabled>Pause</button><label for="vol">Lautstärke</label><input type="range" id="vol" min="0" max="100" value="60" style="flex:0 1 140px"></div>
+<p class="pos" id="pos">0:00.0</p>
+<p class="mute" id="track">&nbsp;</p>
+<p class="mute" id="spMsg"></p>
+</section>
+
+<section class="card" aria-labelledby="h4t">
+<h2 id="h4t">4 · Ergebnis</h2>
+<ul class="res" id="res"></ul>
+<div class="row"><button class="hot" id="copyBtn">Ergebnis kopieren</button><span class="mute" id="copyMsg"></span></div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','H'];
+const STR=[{n:'E',m:40},{n:'A',m:45},{n:'D',m:50},{n:'G',m:55},{n:'H',m:59},{n:'e',m:64}];
+const R={browser:navigator.userAgent,mic:null,tuner:null,chord:null,capo:null,drm:null,spLogin:null,spReady:null,spPlay:null,spSync:null};
+function render(){const L=[['Browser',R.browser.replace(/\s*\(.*?\)/g,' ').slice(0,60)],['Mikrofon',R.mic],['Stimmgerät (Ton erkannt)',R.tuner],['Akkord erkannt',R.chord],['Kapo-Check',R.capo],['DRM (Widevine)',R.drm],['Spotify-Anmeldung',R.spLogin],['Spotify-Player bereit',R.spReady],['Wiedergabe gestartet',R.spPlay],['Songposition läuft mit',R.spSync]];
+ $('#res').innerHTML=L.map(([k,v])=>{const c=v===true?'y':v===false?'n':'q';const t=v===true?'ja':v===false?'nein':v==null?'nicht getestet':v;return `<li><span>${k}</span><span class="${c}">${t}</span></li>`}).join('')}
+render();
+
+/* ---------- Audio ---------- */
+let ac,analyser,tbuf,fbuf,micOn=false;
+const FFT=8192;
+async function startMic(){
+ if(micOn)return true;
+ try{const C=window.AudioContext||window.webkitAudioContext;ac=ac||new C();if(ac.state==='suspended')await ac.resume();
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('kein getUserMedia (nur über https möglich)');
+  const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  const src=ac.createMediaStreamSource(st);analyser=ac.createAnalyser();analyser.fftSize=FFT;analyser.smoothingTimeConstant=0;src.connect(analyser);
+  tbuf=new Float32Array(FFT);fbuf=new Float32Array(FFT/2);micOn=true;R.mic=true;
+  $('#micChip').textContent='Mikro an';$('#micChip').className='chip ok';$('#micBtn').disabled=true;$('#capoBtn').disabled=false;render();loop();return true}
+ catch(e){R.mic=false;$('#micChip').textContent='Fehler: '+(e.message||e.name);$('#micChip').className='chip bad';render();return false}}
+$('#micBtn').onclick=startMic;
+
+/* YIN, Gitarrenbereich ~70–1400 Hz */
+const YW=2048;let yd=new Float32Array(800);
+function yin(x,sr){const minT=Math.floor(sr/1400),maxT=Math.min(Math.floor(sr/70),x.length-YW-1);if(yd.length<maxT+2)yd=new Float32Array(maxT+2);const d=yd;d[0]=1;let sum=0;
+ for(let t=1;t<=maxT;t++){let s=0;for(let i=0;i<YW;i++){const v=x[i]-x[i+t];s+=v*v}sum+=s;d[t]=sum?s*t/sum:1}
+ let tau=-1;for(let t=minT;t<=maxT;t++){if(d[t]<.12){while(t+1<=maxT&&d[t+1]<d[t])t++;tau=t;break}}
+ if(tau<0)return null;
+ if(tau>minT&&tau<maxT){const a=d[tau-1],b=d[tau],c=d[tau+1],den=a-2*b+c;if(den)tau+=.5*(a-c)/den}return sr/tau}
+
+/* Chroma + Akkord-Vorlagen */
+const TPL=[];for(let r=0;r<12;r++){TPL.push({n:NAMES[r],r,iv:[0,4,7]});TPL.push({n:NAMES[r]+'m',r,iv:[0,3,7]});TPL.push({n:NAMES[r]+'7',r,iv:[0,4,7,10]})}
+TPL.forEach(t=>{t.v=new Array(12).fill(0);t.iv.forEach((i,k)=>t.v[(t.r+i)%12]=k===0?1.2:1)});
+function chroma(){analyser.getFloatFrequencyData(fbuf);const sr=ac.sampleRate,bw=sr/FFT,c=new Array(12).fill(0);
+ for(let i=Math.ceil(75/bw);i<Math.min(fbuf.length,1600/bw);i++){const db=fbuf[i];if(db<-85)continue;const p=Math.pow(10,db/20);const m=69+12*Math.log2(i*bw/440);const pc=((Math.round(m)%12)+12)%12;c[pc]+=p*p}
+ const s=Math.sqrt(c.reduce((a,b)=>a+b*b,0));return s?c.map(v=>v/s):null}
+function bestChord(c){let best=null,bv=0;for(const t of TPL){const n=Math.sqrt(t.v.reduce((a,b)=>a+b*b,0));let d=0;for(let i=0;i<12;i++)d+=c[i]*t.v[i];d/=n;if(d>bv){bv=d;best=t}}return{t:best,score:bv}}
+
+let hist=[],chordHist=[],capoRun=null;
+function loop(){requestAnimationFrame(loop);if(!micOn)return;
+ analyser.getFloatTimeDomainData(tbuf);let r=0;for(let i=0;i<tbuf.length;i++)r+=tbuf[i]*tbuf[i];r=Math.sqrt(r/tbuf.length);
+ if(r<.006){hist=[];return}
+ const f=yin(tbuf,ac.sampleRate);
+ if(f){const m=69+12*Math.log2(f/440);hist.push(m);if(hist.length>5)hist.shift();const s=[...hist].sort((a,b)=>a-b),mm=s[Math.floor(s.length/2)];
+  const near=Math.round(mm),cents=Math.round((mm-near)*100);$('#note').textContent=NAMES[((near%12)+12)%12]+(Math.floor(near/12)-1);
+  $('#needle').style.left=(50+Math.max(-50,Math.min(50,cents)))+'%';$('#needle').className=Math.abs(cents)<=5?'in':'';
+  $('#hz').textContent=f.toFixed(1)+' Hz · '+(cents>0?'+':'')+cents+' Cent';
+  let si=-1,bd=3;STR.forEach((x,i)=>{const d=Math.abs(x.m-mm);if(d<bd){bd=d;si=i}});document.querySelectorAll('.str').forEach((e,i)=>e.classList.toggle('on',i===si));
+  if(hist.length>=4&&R.tuner!==true){R.tuner=true;render()}}
+ const c=chroma();if(!c)return;const {t,score}=bestChord(c);
+ chordHist.push(t.n);if(chordHist.length>12)chordHist.shift();
+ const cnt={};chordHist.forEach(n=>cnt[n]=(cnt[n]||0)+1);const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+ if(score>.75&&top[1]>=8){const capo=+$('#capo').value;const shape=TPL.find(x=>x.n===top[0]);const sr=(shape.r-capo+12)%12;const sname=NAMES[sr]+shape.n.slice(NAMES[shape.r].length);
+  $('#chord').textContent=capo?sname:top[0];$('#chordInfo').textContent=capo?`klingt als ${top[0]} · Griffbild ${sname} mit Kapo ${capo}`:`klingt als ${top[0]}`;
+  if(R.chord!==true){R.chord=true;render()}
+  if(capoRun&&performance.now()-capoRun<8000){const want=(7+capo)%12;const ok=shape.r===want&&!shape.n.endsWith('m');
+   if(ok){$('#capoMsg').innerHTML='<span class="y">✓ Kapo sitzt richtig (G-Griff klingt als '+NAMES[want]+')</span>';R.capo=true;capoRun=null;render()}
+   else if(performance.now()-capoRun>5000){$('#capoMsg').innerHTML='<span class="n">✗ Erkannt: '+top[0]+'. Erwartet: '+NAMES[want]+'. Kapo-Bund oder Griff prüfen.</span>';R.capo=false;capoRun=null;render()}}}
+ $('#conf').style.width=Math.round(score*100)+'%'}
+document.getElementById('strings').innerHTML=STR.map(s=>`<div class="str">${s.n}</div>`).join('');
+$('#capo').innerHTML=[0,1,2,3,4,5,6,7].map(n=>`<option value="${n}">${n?n+'. Bund':'ohne'}</option>`).join('');
+$('#capoBtn').onclick=()=>{chordHist=[];capoRun=performance.now();$('#capoMsg').textContent='Jetzt G-Griff anschlagen …'};
+
+/* ---------- Spotify ---------- */
+const REDIR=location.origin+location.pathname;$('#redir').textContent=REDIR;
+const SCOPES='streaming user-read-email user-read-private user-read-playback-state user-modify-playback-state';
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+$('#cid').value=ls.get('sh_cid')||'';
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+$('#loginBtn').onclick=async()=>{const cid=$('#cid').value.trim();if(!cid){$('#spMsg').textContent='Bitte zuerst die Client ID eintragen.';return}ls.set('sh_cid',cid);
+ const arr=new Uint8Array(48);crypto.getRandomValues(arr);const ver=b64u(arr);ls.set('sh_ver',ver);
+ const ch=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ver)));
+ location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({response_type:'code',client_id:cid,scope:SCOPES,code_challenge_method:'S256',code_challenge:ch,redirect_uri:REDIR})};
+
+async function tokenReq(body){const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(body)});const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.error||r.status);
+ ls.set('sh_tok',j.access_token);ls.set('sh_exp',String(Date.now()+(j.expires_in-60)*1000));if(j.refresh_token)ls.set('sh_ref',j.refresh_token);return j.access_token}
+async function token(){if(ls.get('sh_tok')&&Date.now()<+ls.get('sh_exp'))return ls.get('sh_tok');const rf=ls.get('sh_ref');if(!rf)return null;
+ try{return await tokenReq({grant_type:'refresh_token',refresh_token:rf,client_id:ls.get('sh_cid')})}catch(e){ls.del('sh_ref');return null}}
+async function api(path,opt={}){const t=await token();const r=await fetch('https://api.spotify.com/v1'+path,{...opt,headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'}});if(r.status===204)return{};const txt=await r.text();let j={};try{j=JSON.parse(txt)}catch(e){}if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));return j}
+
+async function drmCheck(){try{if(!navigator.requestMediaKeySystemAccess)throw 0;await navigator.requestMediaKeySystemAccess('com.widevine.alpha',[{initDataTypes:['cenc'],audioCapabilities:[{contentType:'audio/mp4;codecs="mp4a.40.2"'}]}]);R.drm=true;$('#drmChip').textContent='Widevine verfügbar';$('#drmChip').className='chip ok'}
+ catch(e){R.drm=false;$('#drmChip').textContent='kein Widevine – Spotify spielt hier wohl nicht';$('#drmChip').className='chip bad'}render()}
+drmCheck();
+
+let player,devId=null,st=null,stAt=0;
+function initPlayer(){window.onSpotifyWebPlaybackSDKReady=()=>{
+ player=new Spotify.Player({name:'Saitenheld',getOAuthToken:async cb=>cb(await token()),volume:.6});
+ player.addListener('ready',({device_id})=>{devId=device_id;R.spReady=true;$('#spChip').textContent='Player bereit';$('#spChip').className='chip ok';$('#playBtn').disabled=false;$('#pauseBtn').disabled=false;render()});
+ player.addListener('not_ready',()=>{$('#spChip').textContent='Player offline'});
+ ['initialization_error','authentication_error','account_error','playback_error'].forEach(ev=>player.addListener(ev,({message})=>{$('#spMsg').textContent=ev+': '+message;if(ev!=='playback_error'){R.spReady=false;$('#spChip').className='chip bad';$('#spChip').textContent='Fehler'}else R.spPlay=false;render()}));
+ player.addListener('player_state_changed',s=>{st=s;stAt=performance.now();if(s&&s.track_window.current_track){const t=s.track_window.current_track;$('#track').textContent=t.name+' – '+t.artists.map(a=>a.name).join(', ')}});
+ player.connect()};
+ const sc=document.createElement('script');sc.src='https://sdk.scdn.co/spotify-player.js';document.head.appendChild(sc)}
+
+$('#playBtn').onclick=async()=>{try{if(player.activateElement)await player.activateElement();
+  const q=await api('/search?'+new URLSearchParams({q:'Last Christmas Glee Cast',type:'track',limit:'1'}));const tr=q.tracks&&q.tracks.items[0];if(!tr)throw new Error('Testsong nicht gefunden');
+  await api('/me/player/play?device_id='+devId,{method:'PUT',body:JSON.stringify({uris:[tr.uri]})});R.spPlay=true;render();
+  const p0=[];const chk=setInterval(async()=>{const s=await player.getCurrentState();if(s&&!s.paused)p0.push(s.position);if(p0.length>=3){clearInterval(chk);R.spSync=p0[2]>p0[0];render()}},700)}
+ catch(e){R.spPlay=false;$('#spMsg').textContent='Wiedergabe: '+e.message;render()}};
+$('#pauseBtn').onclick=()=>player&&player.togglePlay();
+$('#vol').oninput=e=>player&&player.setVolume(e.target.value/100);
+(function tick(){requestAnimationFrame(tick);if(!st)return;const p=st.position+(st.paused?0:performance.now()-stAt);const s=p/1000;$('#pos').textContent=Math.floor(s/60)+':'+(s%60).toFixed(1).padStart(4,'0')})();
+
+(async()=>{const q=new URLSearchParams(location.search);
+ if(q.get('error')){$('#spMsg').textContent='Anmeldung abgebrochen: '+q.get('error');R.spLogin=false;render()}
+ if(q.get('code')){try{await tokenReq({grant_type:'authorization_code',code:q.get('code'),redirect_uri:REDIR,client_id:ls.get('sh_cid'),code_verifier:ls.get('sh_ver')})}catch(e){$('#spMsg').textContent='Token-Fehler: '+e.message;R.spLogin=false;render()}history.replaceState(null,'',REDIR)}
+ if(await token()){R.spLogin=true;$('#spChip').textContent='angemeldet, Player startet …';try{const me=await api('/me');$('#spMsg').textContent='Angemeldet als '+(me.display_name||me.id)+(me.product?' · Abo: '+me.product:'')}catch(e){}render();initPlayer()}})();
+
+$('#copyBtn').onclick=()=>{const t='Saitenheld-Test\n'+[...document.querySelectorAll('#res li')].map(li=>li.children[0].textContent+': '+li.children[1].textContent).join('\n')+'\nUA: '+navigator.userAgent;
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$('#copyMsg').textContent='Kopiert!',()=>{prompt('Bitte kopieren:',t)})};
+</script>
+</body>
+</html>
