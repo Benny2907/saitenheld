@@ -246,7 +246,7 @@ const SONGS=[
 ];
 const STAGES={1:'Stufe 1 · Einstieg',2:'Stufe 2 · Mehr Teile',3:'Stufe 3 · Profi-Griffe & Spezial-Rhythmen'};
 const PARTS={chords:{n:'Akkorde',d:'Begleitung mit dem Schlagmuster vom Lehrerblatt'},bass:{n:'Wechselbass',d:'Einzeltöne: Grundton auf 1, Quinte auf 3'},arp:{n:'Zupfmuster',d:'Einzeltöne: Akkord Saite für Saite in Achteln'}};
-const MODES={practice:{n:'Üben',d:'Eigenes Tempo, mit Klick und Synth-Begleitung'},concert:{n:'Konzert',d:'Zur Original-Aufnahme auf Spotify, mit Kopfhörern'}};
+const MODES={practice:{n:'Üben · langsam, ohne Song',d:'Eigenes Tempo ohne Spotify, nur Klick (Synth-Begleitung zuschaltbar)'},concert:{n:'Konzert · mit Spotify-Song',d:'Zur Original-Aufnahme auf Spotify, am besten mit Kopfhörern'}};
 
 /* ---------- Zustand ---------- */
 const KEY='saitenheld.v1';
@@ -490,7 +490,7 @@ function endRun(abort){if(!run)return;cancelAnimationFrame(raf);const R=run;run=
  if(abort){go('song');return}
  run=R;const p=pct();run=null;
  const k=R.s.id+':'+R.part+':'+R.mode;const prev=S.best[k];if(prev==null||p>prev)S.best[k]=p;markPracticed();save();
- const st=starsOf(p);$('#rTitle').textContent=R.s.title+' · '+PARTS[R.part].n+' · '+MODES[R.mode].n;$('#rStars').innerHTML=starHtml(st);$('#rPct').textContent=p+' %';
+ const st=starsOf(p);$('#rTitle').textContent=R.s.title+' · '+PARTS[R.part].n+' · '+MODES[R.mode].n.split(' · ')[0];$('#rStars').innerHTML=starHtml(st);$('#rPct').textContent=p+' %';
  let txt=prev==null||p>prev?'Neuer Bestwert!':'Bestwert bleibt bei '+prev+' %.';
  if(R.part==='chords'){const ok=R.bars.filter(b=>b.ok).length;const miss={};R.bars.filter(b=>b.ok===false).forEach(b=>miss[b.c]=(miss[b.c]||0)+1);const worst=Object.entries(miss).sort((a,b)=>b[1]-a[1])[0];
   txt+=` Akkord richtig in ${ok} von ${R.bars.length} Takten.`+(worst?` Am häufigsten daneben: ${worst[0]}.`:'')}
