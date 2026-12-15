@@ -500,15 +500,20 @@ function endRun(abort){if(!run)return;cancelAnimationFrame(raf);const R=run;run=
 /* =================== KAPO-CHECK =================== */
 const capoChecked={};
 function capoCheck(s){return new Promise(res=>{const m=$('#capoModal');m.classList.remove('hidden');
- const want=(7+s.capo)%12;$('#capoTxt').innerHTML=`Kapo in den <b>${s.capo}. Bund</b> setzen und einen <b>G-Griff</b> kräftig anschlagen.`;$('#capoChord').textContent='…';$('#capoMsg').textContent=' ';
- const hist=[];let done=false,t0=performance.now();
+ const ch=s.prog[0][0],exp=sounding(ch,s.capo);
+ $('#capoTxt').innerHTML=`<ol style="margin:0;padding-left:22px"><li>Kapo in den <b>${s.capo}. Bund</b> klemmen.</li><li>Den ersten Akkord des Songs greifen: <b>${ch}</b> – genauso wie ohne Kapo, nur alles ${s.capo} Bünde weiter oben.</li><li>Alle Saiten einmal kräftig anschlagen und klingen lassen.</li></ol><div class="diagrams" style="justify-content:center"><figure>${diagram(ch)}<figcaption>${ch}</figcaption></figure></div>`;
+ $('#capoChord').textContent='…';$('#capoMsg').textContent='Ich warte auf deinen Akkord …';
+ const hist=[];let done=false;const t0=performance.now();
  const fin=v=>{if(done)return;done=true;m.classList.add('hidden');cancelAnimationFrame(id);res(v)};
  $('#capoSkip').onclick=()=>fin(false);
- let id=0;const loop=()=>{id=requestAnimationFrame(loop);if(rms(anO,obuf)<.006)return;const c=norm(chroma());if(!c)return;const {t,score}=bestChord(c);if(score<.72)return;hist.push(t);if(hist.length>14)hist.shift();
+ let id=0;const loop=()=>{id=requestAnimationFrame(loop);
+  if(performance.now()-t0>10000&&!hist.length)$('#capoMsg').textContent='Ich höre noch nichts – Gitarre näher ans Mikro und kräftiger anschlagen.';
+  if(rms(anO,obuf)<.006)return;const c=norm(chroma());if(!c)return;const {t,score}=bestChord(c);if(score<.72)return;hist.push(t);if(hist.length>14)hist.shift();
   const cnt=new Map();hist.forEach(x=>cnt.set(x,(cnt.get(x)||0)+1));const [top,n]=[...cnt.entries()].sort((a,b)=>b[1]-a[1])[0];if(n<9)return;
-  $('#capoChord').textContent=shapeName(top,s.capo);
-  if(top.r===want&&top.q===''){$('#capoMsg').innerHTML='<span style="color:var(--ok)">✓ Kapo sitzt. Los geht’s!</span>';capoChecked[s.id]=true;cancelAnimationFrame(id);setTimeout(()=>fin(true),900);return}
-  else{const fret=((top.r-7)%12+12)%12;$('#capoMsg').innerHTML=`<span style="color:var(--bad)">Klingt wie G-Griff mit Kapo ${fret===0?'ohne':fret+'. Bund'}${top.q?' (oder anderer Griff)':''} – bitte prüfen.</span>`}};
+  $('#capoChord').textContent=top===exp?'✓':top.q===exp.q?'✗':shapeName(top,s.capo);
+  if(top===exp){$('#capoMsg').innerHTML='<span style="color:var(--ok)">✓ Super, Kapo sitzt! Los geht’s.</span>';capoChecked[s.id]=true;cancelAnimationFrame(id);setTimeout(()=>fin(true),1000);return}
+  if(top.q===exp.q){const f=((s.capo+top.r-exp.r)%12+12)%12;$('#capoMsg').innerHTML=`<span style="color:var(--bad)">Der Griff stimmt, aber der Kapo sitzt wohl ${f?'im '+f+'. Bund':'gar nicht'}. Zähl nochmal: ${s.capo}. Bund.</span>`}
+  else $('#capoMsg').innerHTML=`<span style="color:var(--bad)">Ich höre ${shapeName(top,s.capo)}. Bitte <b>${ch}</b> greifen wie im Bild.</span>`};
  loop()})}
 
 /* =================== STIMMGERÄT =================== */
